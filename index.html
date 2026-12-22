@@ -125,7 +125,7 @@
       </details>
       <details>
         <summary>Is the download notarised?</summary>
-        <p>The preview is ad-hoc signed, not notarised, so macOS blocks it the first time. The DMG includes <strong>Install Messages Diet.command</strong>: double-click it and it copies the app to Applications, clears the download flag, and opens it — no System Settings, no password. <a href="first-launch.html">Full instructions →</a> A notarised build is planned.</p>
+        <p>The preview is ad-hoc signed and not notarised, so Gatekeeper blocks a browser download. <strong>The free route is Homebrew:</strong> the tap clears Homebrew’s quarantine flag after install, so the app opens with Gatekeeper on and no prompt. With the DMG or ZIP you approve the app once in System Settings → Privacy &amp; Security → Open Anyway. <a href="first-launch.html">Install guide →</a> A notarised build needs a paid Apple Developer account.</p>
       </details>
       <details>
         <summary>What do I need?</summary>
@@ -142,16 +142,16 @@
         <img src="assets/icon.png" alt="" width="84" height="84">
         <h2>Download Messages Diet</h2>
         <p class="muted">Version 0.1.8 preview · macOS 14+ · Apple silicon</p>
-        <p class="first-launch-callout">One double-click to install: open the DMG and double-click <strong>Install Messages Diet.command</strong>. <a href="first-launch.html">How it works →</a></p>
+        <p class="first-launch-callout"><strong>Free, no Gatekeeper prompt:</strong> <span class="code">brew tap BigChungus654/messages-diet &amp;&amp; brew install --cask messages-diet</span> · <a href="first-launch.html">Install guide →</a></p>
         <div class="hero-actions center">
           <a class="btn btn-primary" href="download/MessagesDiet-0.1.8.dmg" download>Download .dmg</a>
           <a class="btn btn-quiet" href="download/MessagesDiet-0.1.8.zip" download>Get the .zip</a>
         </div>
 
         <ol class="install">
-          <li>Open the DMG and double-click <strong>Install Messages Diet.command</strong>. It copies the app to Applications, clears the download flag, and opens it.</li>
+          <li><strong>Homebrew:</strong> <span class="code">brew tap BigChungus654/messages-diet &amp;&amp; brew install --cask messages-diet</span></li>
           <li>In the app: <strong>Open Full Disk Access</strong> → switch Messages Diet on → <strong>Try Again</strong>.</li>
-          <li>Quit Messages before removing attachments.</li>
+          <li>Quit Messages before removing attachments. <a href="first-launch.html#direct">Using the DMG or ZIP? One-time Open Anyway →</a></li>
         </ol>
 
         <details class="checksums">

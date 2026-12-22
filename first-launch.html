@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>First launch — Messages Diet</title>
-  <meta name="description" content="Messages Diet installer: double-click Install Messages Diet.command and the app is copied to Applications, cleared for launch, and opened. No Gatekeeper settings needed.">
+  <meta name="description" content="Install Messages Diet: Homebrew is the free route with no Gatekeeper prompt. The direct DMG needs one Open Anyway approval.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,61 +23,58 @@
     </div>
   </header>
 
-  <main class="wrap guide-wrap">
-    <p class="kicker">First launch</p>
-    <h1>Skip the Gatekeeper dance.<br>Double-click the installer.</h1>
-    <p class="lede">Apple blocks this preview the first time because it isn’t notarised. The DMG has a tiny installer that handles it for you: it copies Messages Diet to Applications, clears the download flag, and opens the app. No System Settings, no password.</p>
+    <main class="wrap guide-wrap">
+    <p class="kicker">Install</p>
+    <h1>Install without paying Apple.</h1>
+    <p class="lede">The preview is ad-hoc signed, so Gatekeeper blocks a browser download. <strong>Homebrew is the free route that skips the prompt.</strong> If you use the DMG or ZIP, macOS will ask you to approve the app once.</p>
 
     <ol class="guide-steps">
       <li class="guide-step">
-        <div class="step-bar"><span class="num-badge">1</span><h2>Open the DMG, then double-click <span class="key">Install Messages Diet.command</span></h2></div>
-        <p>Open the downloaded <strong>MessagesDiet-0.1.8.dmg</strong>. In the window, double-click <strong>Install Messages Diet.command</strong> — the file next to Messages Diet.app.</p>
-        <p class="guide-note">Using the ZIP? Unzip it, open the folder, and double-click the same file.</p>
+        <div class="step-bar"><span class="num-badge">1</span><h2>Homebrew — no Gatekeeper prompt</h2></div>
+        <pre class="code-block"><code id="cmd">brew tap BigChungus654/messages-diet &amp;&amp; brew install --cask messages-diet</code></pre>
+        <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
+        <p>Homebrew is the free macOS package manager — get it at <a href="https://brew.sh">brew.sh</a>. The cask clears the quarantine flag that Homebrew adds, so the app opens with Gatekeeper on and no dialog. Messages Diet still needs Full Disk Access (step 2 and 3).</p>
       </li>
 
       <li class="guide-step">
-        <div class="step-bar"><span class="num-badge">2</span><h2>Let Terminal run it</h2></div>
-        <p>Terminal opens for a moment — that’s expected. It copies Messages Diet into Applications, removes the “downloaded from the internet” flag from that copy, and opens the app. If macOS asks whether to let Terminal open the file, click <strong>Open</strong>.</p>
-      </li>
-
-      <li class="guide-step">
-        <div class="step-bar"><span class="num-badge">3</span><h2>Give it Full Disk Access</h2></div>
+        <div class="step-bar"><span class="num-badge">2</span><h2>Give it Full Disk Access</h2></div>
         <p>Messages Diet’s first screen says it cannot read your Messages database. Click <strong>Open Full Disk Access</strong> → switch <strong>Messages Diet</strong> on → come back → click <strong>Try Again</strong>.</p>
         <p class="guide-note">If Try Again still fails, quit and reopen Messages Diet.</p>
+      </li>
+
+      <li class="guide-step">
+        <div class="step-bar"><span class="num-badge">3</span><h2>Quit Messages before removing attachments</h2></div>
+        <p>Messages Diet refuses to change the database while Messages is open and offers a <strong>Quit Messages</strong> button. Duplicate collapse does not need Messages quit.</p>
       </li>
     </ol>
 
     <div class="guide-after">
-      <h2>What the installer is</h2>
-      <p><strong>Install Messages Diet.command</strong> is a short text script — open it in TextEdit if you want to read it. Its whole job is: copy <em>Messages Diet.app</em> into <em>/Applications</em>; remove the <span class="code">com.apple.quarantine</span> flag from that one copy; open it. It makes no network requests.</p>
+      <h2 id="direct">Using the DMG or ZIP instead?</h2>
+      <p>Gatekeeper blocks the app on first launch, and it blocks <strong>Install Messages Diet.command</strong> before the installer can clear the flag. The free way through is one approval in System Settings:</p>
+      <ol>
+        <li>In the DMG window press <span class="key">Command</span> + <span class="key">Shift</span> + <span class="key">.</span> to show hidden files. Drag <strong>Messages Diet</strong> into Applications.</li>
+        <li>Open Messages Diet from Applications. macOS shows “Apple could not verify…” → click <strong>Done</strong> (not Move to Trash).</li>
+        <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, click <strong>Open Anyway</strong>.</li>
+        <li>Authenticate, click <strong>Open Anyway</strong> again. The app opens. Then do steps 2 and 3 above.</li>
+      </ol>
+      <p>On macOS 14 or earlier, right-clicking the app → <strong>Open</strong> also works. On macOS 15 and later it does not.</p>
 
       <details>
-        <summary>Prefer the manual route? (The old four clicks)</summary>
-        <p>The other files in the DMG are hidden so the window stays simple. Press <span class="key">Command</span> + <span class="key">Shift</span> + <span class="key">.</span> in the DMG window to show them. Then drag <strong>Messages Diet</strong> into your Applications folder.</p>
-        <ol>
-          <li>Open Messages Diet from Applications. macOS shows “Apple could not verify…” → click <strong>Done</strong> (not Move to Trash).</li>
-          <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, click <strong>Open Anyway</strong>.</li>
-          <li>Click <strong>Open Anyway</strong> again → enter your Mac password. The app opens.</li>
-        </ol>
-        <p>Then do step 3 above (Full Disk Access). On macOS 14 or earlier, right-clicking the app → <strong>Open</strong> also works. On macOS 15 and later it does not.</p>
-      </details>
-
-      <details>
-        <summary>Terminal one-liner instead</summary>
-        <p>If you prefer Terminal, after dragging Messages Diet into Applications paste this and press Return:</p>
-        <pre class="code-block"><code id="cmd">xattr -dr com.apple.quarantine "/Applications/Messages Diet.app" &amp;&amp; open "/Applications/Messages Diet.app"</code></pre>
-        <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
+        <summary>Terminal one-liner for the DMG route</summary>
+        <p>After dragging Messages Diet into Applications, paste this in Terminal and press Return:</p>
+        <pre class="code-block"><code>xattr -dr com.apple.quarantine "/Applications/Messages Diet.app" &amp;&amp; open "/Applications/Messages Diet.app"</code></pre>
         <p class="guide-note">Only remove the quarantine flag from Messages Diet. If the app lives somewhere else, change the path inside the quotes.</p>
       </details>
 
       <details>
-        <summary>Is this safe?</summary>
-        <p>Only continue if you downloaded Messages Diet from this site. The preview is ad-hoc signed — not verified by Apple — which is why macOS wants a confirmation. Messages Diet reads your local Messages database only after you grant Full Disk Access, and it makes no network requests. The installer only touches <em>/Applications/Messages Diet.app</em>.</p>
+        <summary>What is Install Messages Diet.command?</summary>
+        <p><strong>Install Messages Diet.command</strong> is a short text script. It copies <em>Messages Diet.app</em> into <em>/Applications</em>; removes the <span class="code">com.apple.quarantine</span> flag from that copy; and opens it. It makes no network requests. With Gatekeeper on, macOS blocks the script before it can run — that is why the DMG needs the Open Anyway step (or use Homebrew).</p>
+        <p>With Gatekeeper switched off, double-clicking the installer works in one go. Gatekeeper is on by default; we recommend leaving it on.</p>
       </details>
 
       <details>
-        <summary>“Install Messages Diet.command” does nothing</summary>
-        <p>Make sure it is in the same folder as <strong>Messages Diet.app</strong> — for example inside the DMG window. If Terminal says it can’t find the app, put the installer back in that folder and try again. Or use the manual route above.</p>
+        <summary>Is this safe?</summary>
+        <p>Only continue if you fetched Messages Diet from this site or from the <a href="https://github.com/BigChungus654/homebrew-messages-diet">Homebrew tap</a>. The preview is ad-hoc signed — not verified by Apple — which is why macOS wants a confirmation. Messages Diet reads your local Messages database only after you grant Full Disk Access, and it makes no network requests.</p>
       </details>
     </div>
 
