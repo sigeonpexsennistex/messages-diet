@@ -1,6 +1,6 @@
 # Messages Diet — website
 
-Landing page and downloads for **Messages Diet 0.1.6 preview**, a macOS app that frees the space inside Messages without deleting the message text.
+Landing page and downloads for **Messages Diet 0.1.7 preview**, a macOS app that frees the space inside Messages without deleting the message text.
 
 - Website: https://bigchungus654.github.io/messages-diet/
 - Releases: https://github.com/BigChungus654/messages-diet/releases
