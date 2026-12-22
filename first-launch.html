@@ -31,7 +31,7 @@
     <ol class="guide-steps">
       <li class="guide-step">
         <div class="step-bar"><span class="num-badge">1</span><h2>Homebrew — no Gatekeeper prompt</h2></div>
-        <pre class="code-block"><code id="cmd">brew tap sigeonpexsennistex/messages-diet &amp;&amp; brew install --cask messages-diet</code></pre>
+        <pre class="code-block"><code id="cmd">brew tap sigeonpexsennistex/messages-diet &amp;&amp; brew trust --cask sigeonpexsennistex/messages-diet/messages-diet &amp;&amp; brew install --cask messages-diet</code></pre>
         <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
         <p>Homebrew is the free macOS package manager — get it at <a href="https://brew.sh">brew.sh</a>. The cask clears the quarantine flag that Homebrew adds, so the app opens with Gatekeeper on and no dialog. Messages Diet still needs Full Disk Access (step 2 and 3).</p>
       </li>
