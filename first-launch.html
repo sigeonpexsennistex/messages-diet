@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>First launch — Messages Diet</title>
-  <meta name="description" content="macOS blocks Messages Diet once because this preview is not notarised. Here is exactly what to click: Privacy & Security, Open Anyway, Open Anyway again.">
+  <meta name="description" content="Messages Diet installer: double-click Install Messages Diet.command and the app is copied to Applications, cleared for launch, and opened. No Gatekeeper settings needed.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,70 +25,59 @@
 
   <main class="wrap guide-wrap">
     <p class="kicker">First launch</p>
-    <h1>macOS will block Messages Diet once.<br>Here is exactly what to click.</h1>
-    <p class="lede">This preview isn’t notarised by Apple, so macOS stops the first launch. It takes about 20 seconds and you only do it once. No Terminal needed.</p>
-
-    <p class="guide-line"><strong>In one line:</strong> try to open the app → <span class="key">Done</span> → System Settings → Privacy &amp; Security → <span class="key">Open Anyway</span> → <span class="key">Open Anyway</span> again → your password.</p>
+    <h1>Skip the Gatekeeper dance.<br>Double-click the installer.</h1>
+    <p class="lede">Apple blocks this preview the first time because it isn’t notarised. The DMG has a tiny installer that handles it for you: it copies Messages Diet to Applications, clears the download flag, and opens the app. No System Settings, no password.</p>
 
     <ol class="guide-steps">
-      <li class="guide-step" id="step1">
-        <div class="step-bar"><span class="num-badge">1</span><h2>Drag Messages Diet into Applications</h2></div>
-        <p>Open the downloaded file.</p>
-        <ul>
-          <li><strong>.dmg</strong> — a window opens with <strong>Messages Diet</strong> and an <strong>Applications</strong> shortcut. Drag the app onto the shortcut.</li>
-          <li><strong>.zip</strong> — unzip it, then move <strong>Messages Diet</strong> into your Applications folder yourself.</li>
-        </ul>
+      <li class="guide-step">
+        <div class="step-bar"><span class="num-badge">1</span><h2>Open the DMG, then double-click <span class="key">Install Messages Diet.command</span></h2></div>
+        <p>Open the downloaded <strong>MessagesDiet-0.1.3.dmg</strong>. In the window, double-click <strong>Install Messages Diet.command</strong> — the file next to Messages Diet.app.</p>
+        <p class="guide-note">Using the ZIP? Unzip it, open the folder, and double-click the same file.</p>
       </li>
 
-      <li class="guide-step" id="step2">
-        <div class="step-bar"><span class="num-badge">2</span><h2>Try to open it. When macOS warns you, click Done.</h2></div>
-        <p>Double-click <strong>Messages Diet</strong> in Applications. macOS shows a warning beginning “Apple could not verify…”. <strong>Click Done.</strong> Do not click Move to Trash.</p>
-        <div class="mock-dialog" aria-hidden="true">
-          <p class="dialog-title">“Messages Diet” Not Opened</p>
-          <p>Apple could not verify “Messages Diet” is free of malware that may harm your Mac or compromise your privacy.</p>
-          <div class="mock-buttons"><span class="mock-btn">Done</span><span class="mock-btn">Move to Trash</span></div>
-        </div>
-        <p class="guide-note">The wording changes a little between macOS versions. The thing to remember: close the warning and keep the app.</p>
+      <li class="guide-step">
+        <div class="step-bar"><span class="num-badge">2</span><h2>Let Terminal run it</h2></div>
+        <p>Terminal opens for a moment — that’s expected. It copies Messages Diet into Applications, removes the “downloaded from the internet” flag from that copy, and opens the app. If macOS asks whether to let Terminal open the file, click <strong>Open</strong>.</p>
       </li>
 
-      <li class="guide-step" id="step3">
-        <div class="step-bar"><span class="num-badge">3</span><h2>Open System Settings → Privacy &amp; Security → Open Anyway</h2></div>
-        <p>Open the Apple menu → <strong>System Settings</strong>. Click <strong>Privacy &amp; Security</strong> in the sidebar. Scroll down the right side to the <strong>Security</strong> section. You’ll see a line about Messages Diet being blocked. Click <strong>Open Anyway</strong>.</p>
-        <p class="guide-note">Same Settings app where Full Disk Access lives. You’ll be back there in two minutes.</p>
-      </li>
-
-      <li class="guide-step" id="step4">
-        <div class="step-bar"><span class="num-badge">4</span><h2>Click Open Anyway again, then enter your password</h2></div>
-        <p>macOS shows the warning once more, this time with an <strong>Open Anyway</strong> button. Click it. Use Touch ID or type your Mac login password if asked. Messages Diet opens — and macOS remembers your choice for next time.</p>
-      </li>
-
-      <li class="guide-step" id="step5">
-        <div class="step-bar"><span class="num-badge">5</span><h2>Give it Full Disk Access</h2></div>
-        <p>Messages Diet’s first screen says it cannot read your Messages database. Click <strong>Open Full Disk Access</strong>. In the list, switch <strong>Messages Diet</strong> on. Go back to the app and click <strong>Try Again</strong>.</p>
-        <p class="guide-note">If Try Again still fails, quit and reopen Messages Diet. That’s the last step.</p>
+      <li class="guide-step">
+        <div class="step-bar"><span class="num-badge">3</span><h2>Give it Full Disk Access</h2></div>
+        <p>Messages Diet’s first screen says it cannot read your Messages database. Click <strong>Open Full Disk Access</strong> → switch <strong>Messages Diet</strong> on → come back → click <strong>Try Again</strong>.</p>
+        <p class="guide-note">If Try Again still fails, quit and reopen Messages Diet.</p>
       </li>
     </ol>
 
     <div class="guide-after">
-      <h2>Why does macOS do this?</h2>
-      <p>Apple signs and checks apps for malware through a paid program called notarisation. This preview is signed but not notarised yet, so macOS stops it once and asks you to confirm. After you click Open Anyway, the app runs normally. It makes no network requests.</p>
+      <h2>What the installer is</h2>
+      <p><strong>Install Messages Diet.command</strong> is a short text script — open it in TextEdit if you want to read it. Its whole job is: copy <em>Messages Diet.app</em> into <em>/Applications</em>; remove the <span class="code">com.apple.quarantine</span> flag from that one copy; open it. It makes no network requests.</p>
 
       <details>
-        <summary>Optional: skip those clicks with Terminal</summary>
-        <p>If you’re comfortable in Terminal, paste this after dragging Messages Diet into Applications. It removes the “downloaded from the internet” flag from this one app and opens it.</p>
-        <pre class="code-block"><code id="cmd">xattr -dr com.apple.quarantine "/Applications/Messages Diet.app" &amp;&amp; open "/Applications/Messages Diet.app"</code></pre>
-        <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
-        <p class="guide-note">Only do this for Messages Diet. If the app lives somewhere else, change the path inside the quotes.</p>
+        <summary>Prefer the manual route? (The old four clicks)</summary>
+        <ol>
+          <li>Drag <strong>Messages Diet</strong> onto the <strong>Applications</strong> shortcut in the DMG.</li>
+          <li>Open Messages Diet. macOS shows “Apple could not verify…” → click <strong>Done</strong> (not Move to Trash).</li>
+          <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll to <strong>Security</strong>, click <strong>Open Anyway</strong>.</li>
+          <li>Click <strong>Open Anyway</strong> again → enter your Mac password. The app opens.</li>
+        </ol>
+        <p>Then do step 3 above (Full Disk Access). On macOS 14 or earlier, right-clicking the app → <strong>Open</strong> also works. On macOS 15 and later it does not.</p>
       </details>
 
       <details>
-        <summary>“Open Anyway” is not showing in Settings</summary>
-        <p>Try opening Messages Diet once more, then look again in <strong>System Settings → Privacy &amp; Security</strong>, at the bottom of the page under <strong>Security</strong>. Give Settings a few seconds. If you are on macOS 14 or earlier, you can instead right-click the app → <strong>Open</strong> → <strong>Open</strong>.</p>
+        <summary>Terminal one-liner instead</summary>
+        <p>If you prefer Terminal, after dragging Messages Diet into Applications paste this and press Return:</p>
+        <pre class="code-block"><code id="cmd">xattr -dr com.apple.quarantine "/Applications/Messages Diet.app" &amp;&amp; open "/Applications/Messages Diet.app"</code></pre>
+        <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
+        <p class="guide-note">Only remove the quarantine flag from Messages Diet. If the app lives somewhere else, change the path inside the quotes.</p>
       </details>
 
       <details>
         <summary>Is this safe?</summary>
-        <p>Only continue if you downloaded Messages Diet from this site. The preview is ad-hoc signed — that means it is not verified by Apple. Messages Diet reads your local Messages database only after you grant Full Disk Access, and it makes no network requests.</p>
+        <p>Only continue if you downloaded Messages Diet from this site. The preview is ad-hoc signed — not verified by Apple — which is why macOS wants a confirmation. Messages Diet reads your local Messages database only after you grant Full Disk Access, and it makes no network requests. The installer only touches <em>/Applications/Messages Diet.app</em>.</p>
+      </details>
+
+      <details>
+        <summary>“Install Messages Diet.command” does nothing</summary>
+        <p>Make sure it is in the same folder as <strong>Messages Diet.app</strong> — for example inside the DMG window. If Terminal says it can’t find the app, put the installer back in that folder and try again. Or use the manual route above.</p>
       </details>
     </div>
 
