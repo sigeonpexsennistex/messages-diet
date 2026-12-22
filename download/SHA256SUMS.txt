@@ -1,2 +1,2 @@
-f3dd9354068c732ca32565a96aedaafe512c9506e70e6deccec0ba8e3bca2d4f  MessagesDiet-0.1.1.dmg
-eeea92ef5485c043413730fd207e31f81278a2e167582f28c158790721294ee1  MessagesDiet-0.1.1.zip
+6564cb80f6c4663bbaaaa119dddf116eece9fccfefd1f80ada986e53bc9e0c3f  MessagesDiet-0.1.2.dmg
+a0da8bcc0599c98b797559b4879be10bb1b065eadce2d609f5c6bcabe2a373b1  MessagesDiet-0.1.2.zip

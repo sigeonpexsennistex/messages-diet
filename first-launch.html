@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First launch — Messages Diet</title>
+  <meta name="description" content="macOS blocks Messages Diet once because this preview is not notarised. Here is exactly what to click: Privacy & Security, Open Anyway, Open Anyway again.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="guide-page">
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="index.html" aria-label="Messages Diet home">
+        <img src="assets/icon.png" alt="" width="32" height="32">
+        <span>Messages Diet</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#faq">FAQ</a>
+        <a class="nav-download" href="index.html#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap guide-wrap">
+    <p class="kicker">First launch</p>
+    <h1>macOS will block Messages Diet once.<br>Here is exactly what to click.</h1>
+    <p class="lede">This preview isn’t notarised by Apple, so macOS stops the first launch. It takes about 20 seconds and you only do it once. No Terminal needed.</p>
+
+    <p class="guide-line"><strong>In one line:</strong> try to open the app → <span class="key">Done</span> → System Settings → Privacy &amp; Security → <span class="key">Open Anyway</span> → <span class="key">Open Anyway</span> again → your password.</p>
+
+    <ol class="guide-steps">
+      <li class="guide-step" id="step1">
+        <div class="step-bar"><span class="num-badge">1</span><h2>Drag Messages Diet into Applications</h2></div>
+        <p>Open the downloaded file.</p>
+        <ul>
+          <li><strong>.dmg</strong> — a window opens with <strong>Messages Diet</strong> and an <strong>Applications</strong> shortcut. Drag the app onto the shortcut.</li>
+          <li><strong>.zip</strong> — unzip it, then move <strong>Messages Diet</strong> into your Applications folder yourself.</li>
+        </ul>
+      </li>
+
+      <li class="guide-step" id="step2">
+        <div class="step-bar"><span class="num-badge">2</span><h2>Try to open it. When macOS warns you, click Done.</h2></div>
+        <p>Double-click <strong>Messages Diet</strong> in Applications. macOS shows a warning beginning “Apple could not verify…”. <strong>Click Done.</strong> Do not click Move to Trash.</p>
+        <div class="mock-dialog" aria-hidden="true">
+          <p class="dialog-title">“Messages Diet” Not Opened</p>
+          <p>Apple could not verify “Messages Diet” is free of malware that may harm your Mac or compromise your privacy.</p>
+          <div class="mock-buttons"><span class="mock-btn">Done</span><span class="mock-btn">Move to Trash</span></div>
+        </div>
+        <p class="guide-note">The wording changes a little between macOS versions. The thing to remember: close the warning and keep the app.</p>
+      </li>
+
+      <li class="guide-step" id="step3">
+        <div class="step-bar"><span class="num-badge">3</span><h2>Open System Settings → Privacy &amp; Security → Open Anyway</h2></div>
+        <p>Open the Apple menu → <strong>System Settings</strong>. Click <strong>Privacy &amp; Security</strong> in the sidebar. Scroll down the right side to the <strong>Security</strong> section. You’ll see a line about Messages Diet being blocked. Click <strong>Open Anyway</strong>.</p>
+        <p class="guide-note">Same Settings app where Full Disk Access lives. You’ll be back there in two minutes.</p>
+      </li>
+
+      <li class="guide-step" id="step4">
+        <div class="step-bar"><span class="num-badge">4</span><h2>Click Open Anyway again, then enter your password</h2></div>
+        <p>macOS shows the warning once more, this time with an <strong>Open Anyway</strong> button. Click it. Use Touch ID or type your Mac login password if asked. Messages Diet opens — and macOS remembers your choice for next time.</p>
+      </li>
+
+      <li class="guide-step" id="step5">
+        <div class="step-bar"><span class="num-badge">5</span><h2>Give it Full Disk Access</h2></div>
+        <p>Messages Diet’s first screen says it cannot read your Messages database. Click <strong>Open Full Disk Access</strong>. In the list, switch <strong>Messages Diet</strong> on. Go back to the app and click <strong>Try Again</strong>.</p>
+        <p class="guide-note">If Try Again still fails, quit and reopen Messages Diet. That’s the last step.</p>
+      </li>
+    </ol>
+
+    <div class="guide-after">
+      <h2>Why does macOS do this?</h2>
+      <p>Apple signs and checks apps for malware through a paid program called notarisation. This preview is signed but not notarised yet, so macOS stops it once and asks you to confirm. After you click Open Anyway, the app runs normally. It makes no network requests.</p>
+
+      <details>
+        <summary>Optional: skip those clicks with Terminal</summary>
+        <p>If you’re comfortable in Terminal, paste this after dragging Messages Diet into Applications. It removes the “downloaded from the internet” flag from this one app and opens it.</p>
+        <pre class="code-block"><code id="cmd">xattr -dr com.apple.quarantine "/Applications/Messages Diet.app" &amp;&amp; open "/Applications/Messages Diet.app"</code></pre>
+        <button class="btn btn-quiet" id="copy-cmd" type="button">Copy command</button>
+        <p class="guide-note">Only do this for Messages Diet. If the app lives somewhere else, change the path inside the quotes.</p>
+      </details>
+
+      <details>
+        <summary>“Open Anyway” is not showing in Settings</summary>
+        <p>Try opening Messages Diet once more, then look again in <strong>System Settings → Privacy &amp; Security</strong>, at the bottom of the page under <strong>Security</strong>. Give Settings a few seconds. If you are on macOS 14 or earlier, you can instead right-click the app → <strong>Open</strong> → <strong>Open</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Is this safe?</summary>
+        <p>Only continue if you downloaded Messages Diet from this site. The preview is ad-hoc signed — that means it is not verified by Apple. Messages Diet reads your local Messages database only after you grant Full Disk Access, and it makes no network requests.</p>
+      </details>
+    </div>
+
+    <p class="guide-back"><a href="index.html#download">← Back to the download</a></p>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>Messages Diet · first-launch guide</span>
+      <span><a href="index.html">Home</a> · <a href="https://github.com/BigChungus654/messages-diet">GitHub</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const button = document.getElementById('copy-cmd');
+    if (button) {
+      button.addEventListener('click', async () => {
+        const command = document.getElementById('cmd').textContent.trim();
+        try {
+          await navigator.clipboard.writeText(command);
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy command'; }, 1800);
+        } catch (e) {
+          button.textContent = 'Select the line above and copy it';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
