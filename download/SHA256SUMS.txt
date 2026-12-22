@@ -1,0 +1,2 @@
+6fea5ca730acc8369c93ef0013081d0eb8da815d32343344855654eaa2b8758d  site/download/MessagesDiet-0.1.0.dmg
+b5920c14cbc08a133db1e2076bdb9f989d3dbfddad98dac5d9528bd81dc0474e  site/download/MessagesDiet-0.1.0.zip

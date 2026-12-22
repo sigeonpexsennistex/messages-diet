@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages Diet — Keep every word</title>
+  <meta name="description" content="Messages Diet is a Mac app that frees up the space inside Messages: see which conversations are heavy, collapse duplicate attachments, and archive the rest — without deleting your messages. Local only.">
+  <meta property="og:title" content="Messages Diet — Keep every word">
+  <meta property="og:description" content="Your Messages are 40 GB. Keep every word. A local Mac utility for the attachments in your Messages.">
+  <meta property="og:image" content="assets/app-main.png">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#top" aria-label="Messages Diet home">
+        <img src="assets/icon.png" alt="" width="32" height="32">
+        <span>Messages Diet</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-download" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> macOS app &nbsp;·&nbsp; version 0.1.0 preview</div>
+      <h1>Your Messages are 40&nbsp;GB.<br>Keep every word.</h1>
+      <p class="lede">Messages Diet shows which conversations hold the space, makes identical attachments share one copy, and removes what you don’t need — without losing a single text.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">Download for Mac</a>
+        <a class="btn btn-quiet" href="#how">See how it works <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="fineprint">Free preview · macOS 14+ · Apple silicon · your messages never leave the Mac</p>
+
+      <figure class="hero-shot">
+        <img src="assets/app-main.png" alt="Messages Diet window showing 1.29 GB in Messages attachments, a list of conversations ranked by size, and the attachments in Weekend Crew.">
+        <figcaption>Screenshots use synthetic demo data.</figcaption>
+      </figure>
+    </section>
+
+    <section class="statement">
+      <div class="wrap narrow">
+        <p class="kicker">The problem</p>
+        <p class="big">Messages is quietly one of the heaviest folders on your Mac.</p>
+        <p class="muted">Apple’s Storage pane deletes attachments one at a time. It doesn’t rank conversations by size, find identical copies, or offer a one-click undo. Messages Diet does.</p>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <p class="kicker">How it works</p>
+      <h2>Three steps. No subscriptions.</h2>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-no">01</span>
+          <h3>See the weight</h3>
+          <p>Ranks every conversation by attachment size, so the 12 GB group chat is the first thing you see. Message counts, attachment counts and the biggest files come along for the ride.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">02</span>
+          <h3>Collapse duplicates</h3>
+          <p>Finds files with identical bytes and turns the extra copies into APFS clones of one original. Every bubble still opens. The space comes back. Nothing is deleted.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">03</span>
+          <h3>Archive, remove, undo</h3>
+          <p>Every removal starts with a backup of <span class="code">chat.db</span> and an archived copy of the file. The message text stays. The last batch can be undone from the toolbar.</p>
+        </article>
+      </div>
+
+      <figure class="wide-shot">
+        <img src="assets/app-duplicates.png" alt="The Duplicates tab showing two duplicate groups: three identical copies of a 398.5 MB video, and two identical copies of a 44 MB photo, with 841 MB reclaimable.">
+        <figcaption>Exact copies only. The group chat’s 398.5 MB video appears three times — collapse makes them share one copy on disk.</figcaption>
+      </figure>
+    </section>
+
+    <section id="safety" class="wrap section">
+      <div class="safety-card">
+        <div>
+          <p class="kicker">Safety</p>
+          <h2>Your messages are yours.<br>This app never phones home.</h2>
+        </div>
+        <ul class="safety-list">
+          <li><strong>Local only.</strong><span>The app makes no network requests and has no accounts or analytics.</span></li>
+          <li><strong>Backed up first.</strong><span>A consistent copy of chat.db is saved before any removal.</span></li>
+          <li><strong>Files archived.</strong><span>Every attachment file is moved to the archive before its database rows are touched.</span></li>
+          <li><strong>Undo, for real.</strong><span>The last removal puts back both the files and the exact database rows.</span></li>
+          <li><strong>No silent deletion.</strong><span>You see what will go, in which conversation, and how much space it takes.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap section faq">
+      <p class="kicker">Questions</p>
+      <h2>Before you download.</h2>
+
+      <details>
+        <summary>Is it free?</summary>
+        <p>The 0.1.0 preview is free to download. The plan for 1.0 is $24 once — no subscription. There is no checkout on this page yet.</p>
+      </details>
+      <details>
+        <summary>Does it delete my messages?</summary>
+        <p>No. Removing an attachment keeps the message text; only the attachment file and its link rows are removed. The files are archived first, a backup of chat.db is saved before any change, and the last removal can be undone.</p>
+      </details>
+      <details>
+        <summary>Why does it need Full Disk Access?</summary>
+        <p>macOS protects the Messages database at <span class="code">~/Library/Messages/chat.db</span>. Full Disk Access lets Messages Diet read it to show the size rankings. The app only writes to it during a removal you confirm. On first launch it shows exactly where to turn it on.</p>
+      </details>
+      <details>
+        <summary>What happens with Messages in iCloud?</summary>
+        <p>Deletions can sync to your other devices, so the confirmation dialog says so before you continue. Quit Messages before removing an attachment — the app will remind you.</p>
+      </details>
+      <details>
+        <summary>Is the download notarised?</summary>
+        <p>The 0.1.0 preview is ad-hoc signed, not notarised. After downloading, right-click <strong>Messages Diet.app</strong> and choose <strong>Open</strong>, then confirm the Apple prompt. A Developer ID, notarised build is planned.</p>
+      </details>
+      <details>
+        <summary>What do I need?</summary>
+        <p>macOS 14 or later on Apple silicon, and Full Disk Access. You need to quit Messages before removing attachments. Duplicate collapse does not require quitting.</p>
+      </details>
+      <details>
+        <summary>Where are the backups?</summary>
+        <p>Under <span class="code">~/Library/Application Support/MessagesDiet/</span> in <span class="code">Backups</span>, <span class="code">Archive</span> and <span class="code">Removals</span>. The menu <em>Messages Diet → Show Backups and Archive Folder</em> opens the folder.</p>
+      </details>
+    </section>
+
+    <section id="download" class="wrap section download">
+      <div class="download-card">
+        <img src="assets/icon.png" alt="" width="84" height="84">
+        <h2>Download Messages Diet</h2>
+        <p class="muted">Version 0.1.0 preview · macOS 14+ · Apple silicon</p>
+        <div class="hero-actions center">
+          <a class="btn btn-primary" href="download/MessagesDiet-0.1.0.dmg" download>Download .dmg</a>
+          <a class="btn btn-quiet" href="download/MessagesDiet-0.1.0.zip" download>Get the .zip</a>
+        </div>
+
+        <ol class="install">
+          <li>Open the DMG and drag <strong>Messages Diet</strong> into Applications.</li>
+          <li>First launch: right-click the app → <strong>Open</strong> → confirm (preview build is not notarised).</li>
+          <li>Grant Full Disk Access when asked.</li>
+          <li>Quit Messages before removing attachments.</li>
+        </ol>
+
+        <details class="checksums">
+          <summary>Checksums</summary>
+          <pre>6fea5ca730acc8369c93ef0013081d0eb8da815d32343344855654eaa2b8758d  MessagesDiet-0.1.0.dmg
+b5920c14cbc08a133db1e2076bdb9f989d3dbfddad98dac5d9528bd81dc0474e  MessagesDiet-0.1.0.zip</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span>Messages Diet · version 0.1.0 preview · <a href="https://github.com/BigChungus654/messages-diet">GitHub</a></span>
+      <span>Screenshots use synthetic data. <a href="#top">Back to top</a></span>
+    </div>
+  </footer>
+</body>
+</html>
