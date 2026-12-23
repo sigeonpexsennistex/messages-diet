@@ -48,7 +48,24 @@ Everything stays on your Mac. The app has no accounts, analytics or network requ
 
 The 0.1.8 preview is free and fully unlocked. There is no checkout yet.
 
-For 1.0, the plan is a free base app plus a **one-time $10 Pro unlock** — no subscription, no account. The base app shows your heaviest conversations and duplicate groups. Pro does the cleanup: collapse duplicates, remove attachments, and undo a removal.
+For 1.0 the plan is simple: **the base app is free; Pro is a one-time $10 unlock.** No subscription and no account.
+
+| | Free | Pro — $10 once |
+|---|---|---|
+| Rank conversations by attachment size | ✓ | ✓ |
+| Browse attachments: name, size, date | ✓ | ✓ |
+| Scan for exact duplicates + see reclaimable space | ✓ | ✓ |
+| Unlinked attachments | ✓ | ✓ |
+| Collapse exact duplicates (APFS clones) | | ✓ |
+| Remove attachments + Undo | | ✓ |
+| Bulk select by type, age or size; clear all attachments in a chat | | ✓ |
+| Search and filter photos, videos, GIFs, documents and old files | | ✓ |
+| Full removal history: restore any earlier batch, not just the last | | ✓ |
+| Archive browser with Quick Look | | ✓ |
+| Storage report export: CSV + printable HTML | | ✓ |
+| Every 1.x feature | | ✓ |
+
+The job of the free app is to show you where the space went. Pro does the cleanup — in bulk, safely, and more than once. These are the planned 1.0 features; the 0.1.8 preview currently has everything unlocked.
 
 ## Good to know
 
