@@ -1,128 +1,67 @@
 # Messages Diet
 
-This repository holds the app source and the GitHub Pages website. A native macOS app that shows which Messages conversations own your storage, makes byte-identical attachments share one copy on disk (APFS clones — every bubble still opens), and archives/removes attachments you no longer need while keeping every chat's text.
+**Free up space in Messages without losing a single message.**
 
-**Version 0.1.8 (alpha).** One-time price target $24. Direct download; not a Mac App Store app (it needs Full Disk Access to read `~/Library/Messages/chat.db`).
+Messages Diet is a small Mac app that looks at the photos, videos, GIFs and files attached to your Messages. It shows which conversations are using the most space, finds exact duplicate files, and lets you archive or remove the attachments you no longer need. Your message text stays where it is.
 
-**Published:** [landing page](https://sigeonpexsennistex.github.io/messages-diet/) · [GitHub repo](https://github.com/sigeonpexsennistex/messages-diet) · [releases](https://github.com/sigeonpexsennistex/messages-diet/releases) · **QA:** [QA-REPORT.md](QA-REPORT.md) (22 Dec 2026).
+[Download for macOS](https://sigeonpexsennistex.github.io/messages-diet/) · [Install guide](https://sigeonpexsennistex.github.io/messages-diet/first-launch.html) · [Releases](https://github.com/sigeonpexsennistex/messages-diet/releases)
 
-![App icon](Resources/AppIcon-1024.png)
+![Messages Diet dashboard](https://sigeonpexsennistex.github.io/messages-diet/assets/app-main.png)
 
-## What it does
+## Install with Homebrew — one command
 
-- **See the weight** — per-conversation size ranking; attachment count, biggest files, total.
-- **Collapse exact duplicates** — finds files with identical bytes and replaces extra copies with APFS clones of one canonical copy, so they share storage without deleting a file. `clonefile(2)`.
-- **Archive / remove** — after a backup, chosen attachments move to Messages Diet's archive and their database rows leave `attachment` / `message_attachment_join`. Message rows (and their text) stay.
-- **Unlinked attachments** — attachment rows with no message link are listed in their own group instead of being hidden.
-- **Undo** — the last removal can be restored from the toolbar: files and the exact database rows go back.
-- **Receipt** — before/after totals in the UI.
-
-Everything is local. The app makes no network requests.
-
-## Requirements
-
-- macOS 14 or later on Apple silicon (built for arm64 on macOS 27.3).
-- Full Disk Access for Messages Diet: System Settings → Privacy & Security → Full Disk Access → add the app.
-
-## Install with Homebrew (one command; free, no Gatekeeper prompt)
+If you use [Homebrew](https://brew.sh), this installs Messages Diet in Applications and opens it. No Gatekeeper prompt:
 
 ```sh
 brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsennistex/messages-diet/messages-diet && brew install --cask messages-diet
 ```
 
-The tap is [sigeonpexsennistex/homebrew-messages-diet](https://github.com/sigeonpexsennistex/homebrew-messages-diet). Homebrew 7 requires `brew trust` for a non-official tap. This installs Messages Diet into `/Applications`, clears Homebrew’s quarantine flag, and opens the app. Messages Diet still needs Full Disk Access: System Settings → Privacy & Security → Full Disk Access → turn on Messages Diet.
+## Install from the DMG
 
-On first launch the app shows the Full Disk Access steps. After granting access, press Try Again (or quit and reopen the app). After installing an update, check that the Messages Diet switch is still on — the ad-hoc signed build changes and macOS can reset that permission.
+1. [Download the DMG](https://sigeonpexsennistex.github.io/messages-diet/download/MessagesDiet-0.1.8.dmg) and open it.
+2. Press **Command + Shift + .** in the DMG window to show the hidden app. Drag **Messages Diet** into Applications.
+3. Open it. macOS will say it can’t verify the app: click **Done**, then go to **System Settings → Privacy & Security → Open Anyway**, authenticate, and click **Open Anyway** again.
+4. Open Messages Diet from Applications.
 
-## Direct DMG/ZIP (Gatekeeper on)
+That approval only happens once. The [first-launch guide](https://sigeonpexsennistex.github.io/messages-diet/first-launch.html) has pictures.
 
-With Gatekeeper on, macOS blocks both Messages Diet.app and **Install Messages Diet.command** on first launch. The installer cannot run to clear the quarantine flag. The direct-download route is: dismiss the block, then System Settings → Privacy & Security → Security → **Open Anyway** → authenticate. The [first-launch guide](https://sigeonpexsennistex.github.io/messages-diet/first-launch.html) has the exact steps.
+## First launch
 
-## Run it from source
+Messages Diet needs permission to read your Messages database.
+
+1. Click **Open Full Disk Access** in the app.
+2. Turn on **Messages Diet** in System Settings.
+3. Come back and click **Try Again**.
+
+Quit Messages before removing an attachment. The app also reminds you.
+
+## What it does
+
+- **Shows the heavy conversations.** Each chat is ranked by the size of its attachments, with the biggest files listed.
+- **Collapses exact duplicates.** If the same file appears more than once, the copies are replaced with links to one copy, so every message still opens and the extra space is freed.
+- **Archives attachments you don't need.** A backup of `chat.db` is made first and the file is moved to the archive. The message text stays. The last removal can be undone.
+- **Shows unlinked attachments.** Files whose message link is gone still get a place in the list, so they aren't lost.
+
+Everything stays on your Mac. The app has no accounts, analytics or network requests.
+
+## Price
+
+The 0.1.8 preview is free and fully unlocked. There is no checkout yet.
+
+For 1.0, the plan is a free base app plus a **one-time $10 Pro unlock** — no subscription, no account. The base app shows your heaviest conversations and duplicate groups. Pro does the cleanup: collapse duplicates, remove attachments, and undo a removal.
+
+## Good to know
+
+- Before removing anything, Messages Diet saves a copy of `chat.db` and moves the chosen files into `~/Library/Application Support/MessagesDiet/Archive/`. That archive stays on the same disk, so the space comes back when you clear it. **Messages Diet → Show Backups and Archive Folder** opens it.
+- Exact duplicates only: files are compared byte for byte. Similar-looking photos are not touched.
+- MacOS 14 or later, Apple silicon only. This build is signed ad-hoc and not notarised; that is why Gatekeeper asks once.
+- On first removal, you must quit Messages. Duplicate collapsing does not need Messages closed.
+
+## Build and test
 
 ```sh
-./scripts/build_app.sh          # builds dist/Messages Diet.app, zip and dmg
-open "dist/Messages Diet.app"
-```
-
-### Try it without touching real Messages
-
-The demo builder makes a synthetic `chat.db` and attachments in `.build/demo` and prints the command:
-
-```sh
-python3 scripts/make_demo_data.py --out .build/demo --large
-MESSAGES_DIET_DB_PATH="$PWD/.build/demo/chat.db" \
-MESSAGES_DIET_SUPPORT_DIR="$PWD/.build/demo/support" \
-  "dist/Messages Diet.app/Contents/MacOS/MessagesDiet"
-```
-
-`MESSAGES_DIET_DB_PATH` overrides the database path and `MESSAGES_DIET_SUPPORT_DIR` moves the support folder, so this test never reads or writes the real Messages database. Delete `.build/demo/support` to start fresh.
-
-## Build, test
-
-```sh
-# If SwiftPM cannot write its default caches in a sandboxed shell:
-export TMPDIR="$PWD/.build/tmp"
-export CLANG_MODULE_CACHE_PATH="$PWD/.build/module-cache"
-export SWIFTPM_MODULECACHE_OVERRIDE="$PWD/.build/module-cache"
 swift test --disable-sandbox --scratch-path .build
-
 ./scripts/build_app.sh
 ```
 
-The sixteen tests cover chat/attachment scanning, unlinked attachments, duplicate detection, clone collapse (content hash unchanged, duplicates no longer offered), removal (rows + files + message text kept), undo, missing files, BLOB round-trips, real-schema delete triggers, the cache flag, tombstone cleanup and the rehash guard.
-
-A public download needs a **Developer ID Application** certificate and notarisation, which this machine does not have yet:
-
-```sh
-SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" \
-NOTARY_PROFILE="notary-profile" ./scripts/build_app.sh
-```
-
-Until then the build is ad-hoc signed: it runs on this Mac, and with Gatekeeper on a browser-downloaded copy gets the one-time block. The DMG and ZIP include **`Install Messages Diet.command`**, but Gatekeeper blocks the script before it can run. Use the Homebrew tap above (no prompt), or follow the Open Anyway steps in [first-launch.html](first-launch.html).
-
-## Where data goes
-
-| Thing | Path |
-|---|---|
-| Database backup | `~/Library/Application Support/MessagesDiet/Backups/<batch>/chat.db` |
-| Archived attachment files | `~/Library/Application Support/MessagesDiet/Archive/<batch>/<attachmentID>_<name>` |
-| Undo records | `~/Library/Application Support/MessagesDiet/Removals/<batch>.json` |
-| Used undo records | `.../Removals/Undone/` |
-
-Before any removal the app checks that Messages is not running (`com.apple.MobileSMS`), makes a consistent SQLite backup of `chat.db`, then moves files into the archive before deleting their database rows. Any failed file move leaves that attachment's rows untouched. On a failed transaction the files are moved back.
-
-## Safety notes
-
-- **Quit Messages before removing an attachment.** The app refuses to change the database while Messages is open and offers a "Quit Messages" button.
-- **Messages in iCloud:** deletions may sync to your other devices. This is stated in the confirmation dialog; the app does not itself talk to iCloud.
-- Duplicate collapse is non-destructive: it never deletes a file or a database row.
-- The removal path edits `~/Library/Messages/chat.db` directly, using the same three tables Apple's UI uses (`attachment`, `message_attachment_join`, `chat_message_join`). It is an alpha: keep the automatic backup.
-- "Exact duplicates" means byte-for-byte (SHA-256) after grouping by file size. Similar-but-different files are not touched.
-- Files not on this Mac (iCloud stubs or manually deleted files) are shown as **Not on this Mac** and can still have their orphaned rows removed.
-- Removing an attachment removes it from every chat that references that attachment row.
-
-## Project layout
-
-```
-Sources/MessagesDietCore/   reading, hashing, clone dedupe, remove/undo (tested library)
-Sources/MessagesDiet/       SwiftUI app
-Sources/FileProbe/          tiny C probe: F_LOG2PHYS (detects files that already share blocks)
-Tests/                      XCTest fixture + tests
-Resources/                  Info.plist, AppIcon.icns, AppIcon-1024.png
-scripts/build_app.sh        build + sign + zip + dmg
-scripts/make_demo_data.py   synthetic chat.db for safe testing
-scripts/make_icon.py        regenerates the icon
-index.html, first-launch.html, styles.css, assets/, download/   landing page (repo root, GitHub Pages)
-QA-REPORT.md, QA/shots/     QA notes and screenshots
-dist/                       built app, zip, dmg (created by the build)
-```
-
-## Known limits / next steps
-
-- No licence check / payment link yet. The website in this repo root is the download page.
-- No Developer ID / notarisation yet (see above).
-- English only.
-- Only reads the local Messages database; no iPhone, no WhatsApp, no Mail.
-- No near-duplicate detection (perceptual images etc.) — exactly equal bytes only.
-- On macOS versions where the database schema differs, the app errors instead of guessing.
+The source is in `Sources/` and `Tests/`. [QA-REPORT.md](QA-REPORT.md) has the test results and known gaps. The website lives in this repository root and is published at [sigeonpexsennistex.github.io/messages-diet](https://sigeonpexsennistex.github.io/messages-diet/).
