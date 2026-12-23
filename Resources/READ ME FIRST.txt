@@ -1,0 +1,45 @@
+Messages Diet — READ ME FIRST
+==============================
+
+INSTALL WITH HOMEBREW (RECOMMENDED — NO GATEKEEPER PROMPT)
+---------------------------------------------------------
+If Homebrew is installed, run this one line in Terminal:
+
+    brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsennistex/messages-diet/messages-diet && brew install --cask messages-diet
+
+It installs Messages Diet into Applications, clears the quarantine flag and
+opens the app.
+
+No Homebrew? Use the first-launch guide:
+https://sigeonpexsennistex.github.io/messages-diet/first-launch.html
+
+
+IF YOU DOWNLOADED THE DMG OR ZIP
+--------------------------------
+Gatekeeper is on, so macOS blocks Messages Diet.app and "Install Messages
+Diet.command" on first launch. The installer cannot run before macOS allows it.
+The free route is one approval:
+
+1. In the DMG window press Command + Shift + . (period) to show hidden files.
+   Drag Messages Diet into your Applications folder.
+2. Open Messages Diet from Applications. macOS says it "could not verify" it
+   → click "Done" (not Move to Trash).
+3. System Settings → Privacy & Security → scroll to Security → "Open Anyway".
+4. Authenticate, then click "Open Anyway" again. The app opens.
+5. After that, open the app and turn on Full Disk Access when it asks.
+
+The "Install Messages Diet.command" script copies the app into Applications,
+removes the quarantine flag from that copy and opens it. It only runs in one
+go if Gatekeeper is switched off; with Gatekeeper on, macOS blocks it first.
+
+Pictures and every click:
+https://sigeonpexsennistex.github.io/messages-diet/first-launch.html
+
+
+FULL DISK ACCESS
+----------------
+The app's first screen asks for Full Disk Access:
+click "Open Full Disk Access" → switch Messages Diet on → come back →
+click "Try Again".
+
+Quit Messages before removing attachments. (The app also reminds you.)
