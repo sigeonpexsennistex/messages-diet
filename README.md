@@ -54,7 +54,7 @@ For 1.0, the plan is a free base app plus a **one-time $10 Pro unlock** — no s
 
 - Before removing anything, Messages Diet saves a copy of `chat.db` and moves the chosen files into `~/Library/Application Support/MessagesDiet/Archive/`. That archive stays on the same disk, so the space comes back when you clear it. **Messages Diet → Show Backups and Archive Folder** opens it.
 - Exact duplicates only: files are compared byte for byte. Similar-looking photos are not touched.
-- MacOS 14 or later, Apple silicon only. This build is signed ad-hoc and not notarised; that is why Gatekeeper asks once.
+- macOS 14 or later, Apple silicon only. This build is signed ad-hoc and not notarised; that is why Gatekeeper asks once.
 - On first removal, you must quit Messages. Duplicate collapsing does not need Messages closed.
 
 ## Build and test
