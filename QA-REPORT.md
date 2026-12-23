@@ -52,3 +52,9 @@ The demo was left with two removal batches in its support directory. A synthetic
 
 - **Pro gating / payment.** All tools are free in 0.2.0; no checkout, license key or paywall.
 - Existing known gaps from the 0.1.8 report still apply: undo partial failures, scan-time assumptions, zero-removal records, Messages-reopen race, installer SIGKILL, Gatekeeper Open Anyway click not exercised, macOS 14/VoiceOver not tested.
+
+## Final Homebrew install check (19:52)
+
+- After publishing, removed the old 0.1.8 app, untapped the repo and cleared its Homebrew trust entry. Ran the exact README one-liner while Gatekeeper was on.
+- Exit 0. Installed `0.2.0` (build 10), no quarantine attribute, and auto-opened the app at the Full Disk Access screen. Homebrew printed its normal auto-update/CLT messages but the install completed.
+- Full Disk Access was not re-granted on this fresh install (the user had skipped it earlier); the features were exercised just before on the same 0.2.0 source build with a synthetic demo.
