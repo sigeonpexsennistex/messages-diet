@@ -218,4 +218,93 @@ final class EdgeCaseTests: XCTestCase {
         XCTAssertFalse(after.chats.contains { $0.isUnlinkedAttachments })
     }
 
+    func testAttachmentKindsAndFilterCombinations() {
+        let now = Date(timeIntervalSince1970: 2_000_000_000)
+        func attachment(id: Int64, name: String, uti: String, bytes: Int64, ageDays: Double?) -> Attachment {
+            let created = ageDays.map { now.addingTimeInterval(-$0 * 86_400) }
+            return Attachment(
+                id: id, filename: "/tmp/\(name)", url: URL(fileURLWithPath: "/tmp/\(name)"),
+                uti: uti, totalBytes: bytes, fileBytes: bytes, existsOnDisk: true,
+                createdDate: created, chatIDs: [1]
+            )
+        }
+
+        let photo = attachment(id: 1, name: "IMG_1.HEIC", uti: "public.heic", bytes: 20_000_000, ageDays: 400)
+        let clip = attachment(id: 2, name: "clip.mov", uti: "com.apple.quicktime-movie", bytes: 150_000_000, ageDays: 10)
+        let gif = attachment(id: 3, name: "cat.GIF", uti: "com.compuserve.gif", bytes: 2_000_000, ageDays: 900)
+        let pdf = attachment(id: 4, name: "lease.pdf", uti: "com.adobe.pdf", bytes: 500_000, ageDays: 2_000)
+        let other = attachment(id: 5, name: "note.pluginPayloadAttachment", uti: "dyn.abc", bytes: 1_000, ageDays: nil)
+
+        XCTAssertEqual(photo.kind, .photo)
+        XCTAssertEqual(clip.kind, .video)
+        XCTAssertEqual(gif.kind, .gif)
+        XCTAssertEqual(pdf.kind, .document)
+        XCTAssertEqual(other.kind, .other)
+
+        let all = [photo, clip, gif, pdf, other]
+        XCTAssertEqual(AttachmentFilter(kind: .photo).apply(to: all), [photo])
+        XCTAssertEqual(AttachmentFilter(kind: .video).apply(to: all), [clip])
+        XCTAssertEqual(AttachmentFilter(searchText: "clip").apply(to: all), [clip])
+        XCTAssertEqual(AttachmentFilter(searchText: "GIF").apply(to: all), [gif])
+        XCTAssertEqual(AttachmentFilter(age: .overOneYear).apply(to: all, now: now), [photo, gif, pdf])
+        XCTAssertEqual(AttachmentFilter(size: .over10MB).apply(to: all), [photo, clip])
+        XCTAssertEqual(AttachmentFilter(size: .over100MB).apply(to: all), [clip])
+        XCTAssertEqual(AttachmentFilter(kind: .photo, age: .overOneYear, size: .over10MB).apply(to: all, now: now), [photo])
+        XCTAssertTrue(AttachmentFilter(searchText: " ").isActive == false)
+        XCTAssertTrue(AttachmentFilter(kind: .gif).isActive)
+        XCTAssertTrue(AttachmentFilter(searchText: "clip", kind: .video, age: .overOneYear).apply(to: all, now: now).isEmpty)
+    }
+
+    func testStorageReportCSVAndHTMLEscape() {
+        let chat = ChatSummary(
+            id: 1, name: "A & B, \"friends\"", service: "iMessage", messageCount: 2,
+            attachmentCount: 1, attachmentBytes: 10, lastMessageDate: nil
+        )
+        let name = "a,b\"c<.heic"
+        let attachment = Attachment(
+            id: 7, filename: "/tmp/\(name)", url: URL(fileURLWithPath: "/tmp/\(name)"),
+            uti: "public.heic", totalBytes: 10, fileBytes: 10, existsOnDisk: true,
+            createdDate: nil, chatIDs: [1]
+        )
+        let snapshot = Snapshot(chats: [chat], attachments: [attachment], totalAttachmentBytes: 10)
+
+        let csv = StorageReport.csv(from: snapshot, generatedAt: Date(timeIntervalSince1970: 0))
+        XCTAssertTrue(csv.hasPrefix("Conversation,Attachment ID,File,Kind,Bytes,Size,Created,On disk,Path\r\n"))
+        XCTAssertTrue(csv.contains("\"A & B, \"\"friends\"\"\""))
+        XCTAssertTrue(csv.contains("\"a,b\"\"c<.heic\""))
+        XCTAssertTrue(csv.contains(",yes,"))
+        XCTAssertEqual(csv.components(separatedBy: "\r\n").filter { !$0.isEmpty }.count, 2)
+
+        let html = StorageReport.html(from: snapshot, generatedAt: Date(timeIntervalSince1970: 0))
+        XCTAssertTrue(html.hasPrefix("<!doctype html>"))
+        XCTAssertTrue(html.contains("A &amp; B, &quot;friends&quot;"))
+        XCTAssertTrue(html.contains("a,b&quot;c&lt;.heic"))
+        XCTAssertTrue(html.contains("@media print"))
+        XCTAssertFalse(html.contains("<x>"))
+    }
+
+    func testRemovalHistoryKeepsAllBatchesAndCanUndoAnOlderOne() throws {
+        let fixture = try TestFixture()
+        let store = MessageStore(dbURL: fixture.dbURL)
+        let cleaner = Cleaner(dbURL: fixture.dbURL, supportDirectory: fixture.root.appendingPathComponent("support-history"))
+        let before = try store.loadSnapshot()
+        let first = try XCTUnwrap(before.attachments.first { $0.id == 1 })
+        let second = try XCTUnwrap(before.attachments.first { $0.id == 6 })
+
+        let one = try cleaner.remove([first])
+        let two = try cleaner.remove([second])
+        let all = cleaner.allRemovals()
+        XCTAssertEqual(all.count, 2)
+        XCTAssertEqual(Set(all.map(\.record.id)), [one.record.id, two.record.id])
+        XCTAssertEqual(cleaner.latestRemoval()?.record.id, all.first?.record.id)
+
+        let older = try XCTUnwrap(all.first { $0.record.id == one.record.id })
+        let outcome = try cleaner.undo(older)
+        XCTAssertEqual(outcome.restoredRows, 1)
+        let after = try store.loadSnapshot()
+        XCTAssertTrue(after.attachments.contains { $0.id == first.id })
+        XCTAssertFalse(after.attachments.contains { $0.id == second.id })
+        XCTAssertEqual(cleaner.allRemovals().map(\.record.id), [two.record.id])
+    }
+
 }

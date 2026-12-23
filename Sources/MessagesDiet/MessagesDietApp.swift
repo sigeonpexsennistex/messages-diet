@@ -25,6 +25,14 @@ struct MessagesDietApp: App {
                     model.reload()
                 }
                 .keyboardShortcut("r", modifiers: [.command])
+
+                Divider()
+                Button("Export Storage Report as CSV…") {
+                    model.exportReport(.csv)
+                }
+                Button("Export Storage Report as HTML…") {
+                    model.exportReport(.html)
+                }
             }
         }
     }

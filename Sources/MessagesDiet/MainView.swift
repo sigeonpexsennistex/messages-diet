@@ -5,6 +5,7 @@ struct MainView: View {
     enum Tab {
         case conversations
         case duplicates
+        case history
     }
 
     @EnvironmentObject private var model: AppModel
@@ -20,6 +21,8 @@ struct MainView: View {
                     ConversationsView()
                 case .duplicates:
                     DuplicatesView()
+                case .history:
+                    HistoryView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -80,6 +83,16 @@ struct MainView: View {
                         .disabled(model.isWorking)
                         .help("Put the last removed attachments and their database rows back")
                     }
+                    Menu {
+                        Button("Export Storage Report as CSV…") { model.exportReport(.csv) }
+                        Button("Export Storage Report as HTML…") { model.exportReport(.html) }
+                    } label: {
+                        Label("Report", systemImage: "square.and.arrow.up")
+                    }
+                    .help("Export a storage report as CSV or printable HTML")
+                    .disabled(model.snapshot == nil || model.isWorking)
+                    .fixedSize()
+
                     Button {
                         model.reload()
                     } label: {
@@ -92,10 +105,11 @@ struct MainView: View {
             Picker("View", selection: $tab) {
                 Text("Conversations").tag(Tab.conversations)
                 Text("Duplicates").tag(Tab.duplicates)
+                Text("History").tag(Tab.history)
             }
             .labelsHidden()
             .pickerStyle(.segmented)
-            .frame(width: 300)
+            .frame(width: 420)
         }
         .padding(.horizontal, 22)
         .padding(.top, 18)

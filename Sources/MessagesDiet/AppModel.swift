@@ -1,6 +1,7 @@
 import AppKit
 import Foundation
 import SwiftUI
+import UniformTypeIdentifiers
 import MessagesDietCore
 
 struct AlertInfo: Identifiable {
@@ -37,6 +38,7 @@ final class AppModel: ObservableObject {
     @Published var workingLabel = ""
     @Published var alert: AlertInfo?
     @Published var lastRemoval: StoredRemoval?
+    @Published var removalHistory: [StoredRemoval] = []
 
     let dbURL: URL
     let store: MessageStore
@@ -99,7 +101,9 @@ final class AppModel: ObservableObject {
         }
         let validAttachmentIDs = Set(selectedAttachments.map { $0.id })
         selectedAttachmentIDs.formIntersection(validAttachmentIDs)
-        lastRemoval = cleaner.latestRemoval()
+        let history = cleaner.allRemovals()
+        removalHistory = history
+        lastRemoval = history.first
 
         // The snapshot changed, so any previous duplicate scan (running or finished)
         // is stale. Throw it away; the user can ask for a fresh scan on the new data.
@@ -165,6 +169,46 @@ final class AppModel: ObservableObject {
         let manager = FileManager.default
         try? manager.createDirectory(at: cleaner.supportDirectory, withIntermediateDirectories: true)
         NSWorkspace.shared.open(cleaner.supportDirectory)
+    }
+
+    // MARK: - Storage report
+
+    func exportReport(_ format: StorageReportFormat) {
+        guard let snapshot, !isWorking else { return }
+        let report = format == .csv
+            ? StorageReport.csv(from: snapshot)
+            : StorageReport.html(from: snapshot)
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let filename = "MessagesDiet-Report-\(formatter.string(from: Date())).\(format.fileExtension)"
+
+        // A test hook so QA can exercise the export without driving a save panel.
+        if let directory = ProcessInfo.processInfo.environment["MESSAGES_DIET_REPORT_DIR"], !directory.isEmpty {
+            let url = URL(fileURLWithPath: (directory as NSString).expandingTildeInPath)
+                .appendingPathComponent(filename)
+            do {
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try report.write(to: url, atomically: true, encoding: .utf8)
+                alert = AlertInfo(title: "Report saved", message: url.path)
+            } catch {
+                alert = AlertInfo(title: "Could not save the report", message: error.localizedDescription)
+            }
+            return
+        }
+
+        let panel = NSSavePanel()
+        panel.title = "Export Storage Report"
+        panel.nameFieldStringValue = filename
+        panel.canCreateDirectories = true
+        panel.allowedContentTypes = [UTType(filenameExtension: format.fileExtension) ?? .data]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try report.write(to: url, atomically: true, encoding: .utf8)
+            alert = AlertInfo(title: "Report saved", message: url.path)
+        } catch {
+            alert = AlertInfo(title: "Could not save the report", message: error.localizedDescription)
+        }
     }
 
     // MARK: - Duplicates
@@ -333,11 +377,17 @@ final class AppModel: ObservableObject {
     // MARK: - Undo
 
     func undoLastRemoval() {
-        guard !isWorking, !isScanning, let stored = lastRemoval else { return }
+        guard let stored = lastRemoval else { return }
+        undo(stored)
+    }
+
+    /// Restores one archived batch. The History view uses this for older batches.
+    func undo(_ stored: StoredRemoval) {
+        guard !isWorking, !isScanning else { return }
         if messagesIsRunning {
             alert = AlertInfo(
                 title: "Quit Messages first",
-                message: "Quit Messages (⌘Q), then press Undo last removal again."
+                message: "Quit Messages (⌘Q), then try the restore again."
             )
             return
         }
@@ -364,7 +414,8 @@ final class AppModel: ObservableObject {
                     lines.append(outcome.skipped.prefix(5).joined(separator: "\n"))
                 }
                 self.alert = AlertInfo(title: "Removal undone", message: lines.joined(separator: "\n\n"))
-                self.lastRemoval = self.cleaner.latestRemoval()
+                self.removalHistory = self.cleaner.allRemovals()
+                self.lastRemoval = self.removalHistory.first
             } catch {
                 self.alert = AlertInfo(title: "Could not undo the removal", message: error.localizedDescription)
             }

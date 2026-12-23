@@ -24,9 +24,10 @@ public struct RemovalRecord: Codable, Identifiable, Sendable {
     public let removedBytes: Int64
 }
 
-public struct StoredRemoval: Sendable {
+public struct StoredRemoval: Sendable, Identifiable {
     public let record: RemovalRecord
     public let fileURL: URL
+    public var id: String { record.id }
 }
 
 public struct RemovalOutcome: Sendable {
@@ -226,26 +227,31 @@ public final class Cleaner {
 
     // MARK: - Undo
 
-    public func latestRemoval() -> StoredRemoval? {
+    /// Every still-restorable removal batch, newest first. The toolbar undo is
+    /// just the first entry; History can restore any of the others.
+    public func allRemovals() -> [StoredRemoval] {
         let manager = FileManager.default
         guard let files = try? manager.contentsOfDirectory(
             at: removalsDirectory,
-            includingPropertiesForKeys: [.contentModificationDateKey],
+            includingPropertiesForKeys: nil,
             options: [.skipsHiddenFiles]
-        ) else { return nil }
+        ) else { return [] }
 
-        let jsonFiles = files.filter { $0.pathExtension.lowercased() == "json" }
-        let sorted = jsonFiles.sorted { lhs, rhs in
-            let left = (try? lhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
-            let right = (try? rhs.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
-            return left < right
-        }
-
-        for url in sorted.reversed() {
+        var stored: [StoredRemoval] = []
+        for url in files where url.pathExtension.lowercased() == "json" {
             guard let data = try? Data(contentsOf: url), let record = decode(data) else { continue }
-            return StoredRemoval(record: record, fileURL: url)
+            stored.append(StoredRemoval(record: record, fileURL: url))
         }
-        return nil
+        // Sort by the record's own date, not the JSON file's modification date.
+        stored.sort {
+            if $0.record.createdAt != $1.record.createdAt { return $0.record.createdAt > $1.record.createdAt }
+            return $0.record.id > $1.record.id
+        }
+        return stored
+    }
+
+    public func latestRemoval() -> StoredRemoval? {
+        allRemovals().first
     }
 
     public func undo(_ stored: StoredRemoval) throws -> UndoOutcome {

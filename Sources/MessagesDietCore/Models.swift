@@ -127,3 +127,133 @@ public func messagesDate(_ raw: Int64?) -> Date? {
     let seconds = raw > 1_000_000_000_000 ? Double(raw) / 1_000_000_000.0 : Double(raw)
     return Date(timeIntervalSinceReferenceDate: seconds)
 }
+
+// MARK: - Attachment filters
+
+public enum AttachmentKind: String, CaseIterable, Identifiable, Sendable {
+    case photo, video, gif, document, other
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .photo: return "Photos"
+        case .video: return "Videos"
+        case .gif: return "GIFs"
+        case .document: return "Documents"
+        case .other: return "Other"
+        }
+    }
+}
+
+public enum AttachmentAge: String, CaseIterable, Identifiable, Sendable {
+    case any, overOneYear, overTwoYears, overFiveYears
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .any: return "Any age"
+        case .overOneYear: return "Older than 1 year"
+        case .overTwoYears: return "Older than 2 years"
+        case .overFiveYears: return "Older than 5 years"
+        }
+    }
+
+    public var minimumAge: TimeInterval? {
+        switch self {
+        case .any: return nil
+        case .overOneYear: return 365.25 * 24 * 60 * 60
+        case .overTwoYears: return 2 * 365.25 * 24 * 60 * 60
+        case .overFiveYears: return 5 * 365.25 * 24 * 60 * 60
+        }
+    }
+}
+
+public enum AttachmentSizeThreshold: String, CaseIterable, Identifiable, Sendable {
+    case any, over10MB, over100MB, over500MB
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .any: return "Any size"
+        case .over10MB: return "Over 10 MB"
+        case .over100MB: return "Over 100 MB"
+        case .over500MB: return "Over 500 MB"
+        }
+    }
+
+    public var minimumBytes: Int64? {
+        switch self {
+        case .any: return nil
+        case .over10MB: return 10_000_000
+        case .over100MB: return 100_000_000
+        case .over500MB: return 500_000_000
+        }
+    }
+}
+
+public extension Attachment {
+    /// Broad type used by the Pro filters. GIFs get their own bucket so they
+    /// are easy to find and clean up.
+    var kind: AttachmentKind {
+        let ext = (url?.pathExtension ?? URL(fileURLWithPath: filename).pathExtension).lowercased()
+        let uti = uti.lowercased()
+        if ext == "gif" || uti == "com.compuserve.gif" { return .gif }
+        if uti.hasPrefix("public.movie") || uti.hasPrefix("public.video") ||
+            ["mov", "mp4", "m4v", "avi", "mkv", "webm", "mts", "3gp"].contains(ext) {
+            return .video
+        }
+        if uti.hasPrefix("public.image") ||
+            ["jpg", "jpeg", "png", "heic", "heif", "tiff", "tif", "bmp", "webp", "raw", "dng"].contains(ext) {
+            return .photo
+        }
+        if uti.hasPrefix("public.document") ||
+            ["pdf", "doc", "docx", "pages", "txt", "rtf", "xls", "xlsx", "numbers", "ppt", "pptx", "key", "zip"].contains(ext) {
+            return .document
+        }
+        return .other
+    }
+}
+
+public struct AttachmentFilter: Equatable, Sendable {
+    public var searchText: String
+    public var kind: AttachmentKind?
+    public var age: AttachmentAge
+    public var size: AttachmentSizeThreshold
+
+    public init(
+        searchText: String = "",
+        kind: AttachmentKind? = nil,
+        age: AttachmentAge = .any,
+        size: AttachmentSizeThreshold = .any
+    ) {
+        self.searchText = searchText
+        self.kind = kind
+        self.age = age
+        self.size = size
+    }
+
+    public var isActive: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || kind != nil || age != .any || size != .any
+    }
+
+    public func matches(_ attachment: Attachment, now: Date = Date()) -> Bool {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if !query.isEmpty {
+            let haystack = "\(attachment.displayName) \(attachment.kindLabel) \(attachment.kind.title)".lowercased()
+            if !haystack.contains(query) { return false }
+        }
+        if let kind, attachment.kind != kind { return false }
+        if let minimumAge = age.minimumAge {
+            guard let created = attachment.createdDate, now.timeIntervalSince(created) >= minimumAge else { return false }
+        }
+        if let minimumBytes = size.minimumBytes, attachment.size < minimumBytes { return false }
+        return true
+    }
+
+    public func apply(to attachments: [Attachment], now: Date = Date()) -> [Attachment] {
+        attachments.filter { matches($0, now: now) }
+    }
+}

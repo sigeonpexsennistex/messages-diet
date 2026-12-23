@@ -18,7 +18,7 @@ brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsenniste
 
 ## Install from the DMG
 
-1. [Download the DMG](https://sigeonpexsennistex.github.io/messages-diet/download/MessagesDiet-0.1.8.dmg) and open it.
+1. [Download the DMG](https://sigeonpexsennistex.github.io/messages-diet/download/MessagesDiet-0.2.0.dmg) and open it.
 2. Press **Command + Shift + .** in the DMG window to show the hidden app. Drag **Messages Diet** into Applications.
 3. Open it. macOS will say it can’t verify the app: click **Done**, then go to **System Settings → Privacy & Security → Open Anyway**, authenticate, and click **Open Anyway** again.
 4. Open Messages Diet from Applications.
@@ -46,7 +46,7 @@ Everything stays on your Mac. The app has no accounts, analytics or network requ
 
 ## Price
 
-The 0.1.8 preview is free and fully unlocked. There is no checkout yet.
+The 0.2.0 preview is free and fully unlocked. There is no checkout yet.
 
 For 1.0 the plan is simple: **the base app is free; Pro is a one-time $10 unlock.** No subscription and no account.
 
@@ -65,7 +65,7 @@ For 1.0 the plan is simple: **the base app is free; Pro is a one-time $10 unlock
 | Storage report export: CSV + printable HTML | | ✓ |
 | Every 1.x feature | | ✓ |
 
-The job of the free app is to show you where the space went. Pro does the cleanup — in bulk, safely, and more than once. These are the planned 1.0 features; the 0.1.8 preview currently has everything unlocked.
+The job of the free app is to show you where the space went. Pro does the cleanup — in bulk, safely, and more than once. All of these are built into the 0.2.0 preview and currently unlocked — there is no checkout yet.
 
 ## Good to know
 

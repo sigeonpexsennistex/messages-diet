@@ -64,6 +64,7 @@ struct ConversationsView: View {
     private var detail: some View {
         if let chat = model.selectedChat {
             ChatDetailView(chat: chat)
+                .id(chat.id)
         } else if model.chats.isEmpty {
             EmptyHint(
                 symbol: "checkmark.circle",
@@ -119,11 +120,29 @@ struct ChatDetailView: View {
     @EnvironmentObject private var model: AppModel
     let chat: ChatSummary
     @State private var showRemoveConfirmation = false
+    @State private var attachmentSearchText = ""
+    @State private var kindFilter: AttachmentKind?
+    @State private var ageFilter: AttachmentAge = .any
+    @State private var sizeFilter: AttachmentSizeThreshold = .any
 
     private var attachments: [Attachment] { model.selectedAttachments }
-    private var selected: [Attachment] { model.selectedRemovalCandidates }
+    private var activeFilter: AttachmentFilter {
+        AttachmentFilter(searchText: attachmentSearchText, kind: kindFilter, age: ageFilter, size: sizeFilter)
+    }
+    private var visibleAttachments: [Attachment] { activeFilter.apply(to: attachments) }
+    private var selected: [Attachment] {
+        let visibleIDs = Set(visibleAttachments.map { $0.id })
+        return model.selectedRemovalCandidates.filter { visibleIDs.contains($0.id) }
+    }
     private var allSelected: Bool {
-        !attachments.isEmpty && selected.count == attachments.count
+        !visibleAttachments.isEmpty && visibleAttachments.allSatisfy { model.selectedAttachmentIDs.contains($0.id) }
+    }
+
+    private func clearFilters() {
+        attachmentSearchText = ""
+        kindFilter = nil
+        ageFilter = .any
+        sizeFilter = .any
     }
 
     var body: some View {
@@ -158,11 +177,20 @@ struct ChatDetailView: View {
             HStack(spacing: 8) {
                 Text("Attachments")
                     .font(.headline)
-                Spacer()
-                Button(allSelected ? "Clear selection" : "Select all") {
-                    model.selectedAttachmentIDs = allSelected ? [] : Set(attachments.map { $0.id })
+                if activeFilter.isActive {
+                    Text("Showing \(visibleAttachments.count) of \(attachments.count)")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
-                .disabled(attachments.isEmpty || model.isWorking)
+                Spacer()
+                Button(allSelected ? "Clear selection" : (activeFilter.isActive ? "Select matching" : "Select all")) {
+                    if allSelected {
+                        model.selectedAttachmentIDs = []
+                    } else {
+                        model.selectedAttachmentIDs = Set(visibleAttachments.map { $0.id })
+                    }
+                }
+                .disabled(visibleAttachments.isEmpty || model.isWorking)
 
                 Button(role: .destructive) {
                     showRemoveConfirmation = true
@@ -172,15 +200,29 @@ struct ChatDetailView: View {
                 .disabled(selected.isEmpty || model.isWorking)
             }
             .padding(.horizontal, 24)
-            .padding(.bottom, 8)
+            .padding(.bottom, 6)
 
-            List(selection: attachmentSelection) {
-                ForEach(attachments) { attachment in
-                    AttachmentRow(attachment: attachment)
-                        .tag(attachment.id)
+            filterBar
+                .padding(.horizontal, 24)
+                .padding(.bottom, 8)
+
+            if visibleAttachments.isEmpty {
+                EmptyHint(
+                    symbol: "line.3.horizontal.decrease.circle",
+                    title: activeFilter.isActive ? "No attachments match" : "No attachments in this chat",
+                    message: activeFilter.isActive
+                        ? "Try a different search or clear the filters."
+                        : "This conversation has no attachment files."
+                )
+            } else {
+                List(selection: attachmentSelection) {
+                    ForEach(visibleAttachments) { attachment in
+                        AttachmentRow(attachment: attachment)
+                            .tag(attachment.id)
+                    }
                 }
+                .listStyle(.inset)
             }
-            .listStyle(.inset)
 
             HStack(spacing: 6) {
                 Image(systemName: "info.circle")
@@ -204,6 +246,54 @@ struct ChatDetailView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("The files move to Messages Diet's archive and are removed from Messages. Chat text stays. A backup of chat.db is saved first. If Messages in iCloud is on, this change may sync to your other devices.")
+        }
+    }
+
+    private var filterBar: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 8) {
+                TextField("Search files", text: $attachmentSearchText)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(maxWidth: 210)
+
+                Picker("Type", selection: $kindFilter) {
+                    Text("All types").tag(Optional<AttachmentKind>.none)
+                    ForEach(AttachmentKind.allCases) { kind in
+                        Text(kind.title).tag(Optional(kind))
+                    }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .frame(width: 112)
+
+                Picker("Age", selection: $ageFilter) {
+                    ForEach(AttachmentAge.allCases) { age in
+                        Text(age.title).tag(age)
+                    }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .frame(width: 155)
+
+                Picker("Size", selection: $sizeFilter) {
+                    ForEach(AttachmentSizeThreshold.allCases) { size in
+                        Text(size.title).tag(size)
+                    }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .frame(width: 125)
+
+                if activeFilter.isActive {
+                    Button("Clear") { clearFilters() }
+                        .buttonStyle(.link)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .onChange(of: activeFilter) { _, _ in
+            // Do not leave hidden files selected when a filter changes.
+            model.selectedAttachmentIDs = []
         }
     }
 
