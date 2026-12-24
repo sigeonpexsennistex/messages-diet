@@ -179,6 +179,7 @@ h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.015em; }
 .btn-quiet:hover { background: rgba(255,255,255,0.07); }
 
 .fineprint { color: var(--faint); font-size: 13.5px; margin-top: 16px; }
+.pro-note { text-align: center; }
 
 .hero-shot {
   margin: 50px 0 0;

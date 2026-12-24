@@ -85,8 +85,12 @@ struct DuplicatesView: View {
                 }
                 Spacer()
                 if !result.groups.isEmpty {
-                    Button("Collapse all duplicates…") {
-                        showCollapseConfirmation = true
+                    Button(model.isPro ? "Collapse all duplicates…" : "Unlock collapsing — Pro") {
+                        if model.isPro {
+                            showCollapseConfirmation = true
+                        } else {
+                            model.showPaywall(reason: "Collapsing duplicate attachments is part of Pro.")
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(model.isWorking || model.isFindingDuplicates)

@@ -18,7 +18,7 @@ brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsenniste
 
 ## Install from the DMG
 
-1. [Download the DMG](https://sigeonpexsennistex.github.io/messages-diet/download/MessagesDiet-0.2.0.dmg) and open it.
+1. [Download the DMG](https://sigeonpexsennistex.github.io/messages-diet/download/MessagesDiet-0.3.0.dmg) and open it.
 2. Press **Command + Shift + .** in the DMG window to show the hidden app. Drag **Messages Diet** into Applications.
 3. Open it. macOS will say it can’t verify the app: click **Done**, then go to **System Settings → Privacy & Security → Open Anyway**, authenticate, and click **Open Anyway** again.
 4. Open Messages Diet from Applications.
@@ -42,13 +42,13 @@ Quit Messages before removing an attachment. The app also reminds you.
 - **Archives attachments you don't need.** A backup of `chat.db` is made first and the file is moved to the archive. The message text stays. The last removal can be undone.
 - **Shows unlinked attachments.** Files whose message link is gone still get a place in the list, so they aren't lost.
 
-Everything stays on your Mac. The app has no accounts, analytics or network requests.
+Everything stays on your Mac. The app has no accounts and no analytics. The one network request it makes is the Pro license check with Gumroad.
 
 ## Price
 
-The 0.2.0 preview is free and fully unlocked. There is no checkout yet.
+The base app is free. **Pro is a one-time $10 unlock.** No subscription and no account.
 
-For 1.0 the plan is simple: **the base app is free; Pro is a one-time $10 unlock.** No subscription and no account.
+[Buy Messages Diet Pro →](https://jacobscott5.gumroad.com/l/messages-diet-pro)
 
 | | Free | Pro — $10 once |
 |---|---|---|
@@ -65,7 +65,7 @@ For 1.0 the plan is simple: **the base app is free; Pro is a one-time $10 unlock
 | Storage report export: CSV + printable HTML | | ✓ |
 | Every 1.x feature | | ✓ |
 
-The job of the free app is to show you where the space went. Pro does the cleanup — in bulk, safely, and more than once. All of these are built into the 0.2.0 preview and currently unlocked — there is no checkout yet.
+The free app shows you where the space went. Pro does the cleanup — in bulk, safely, and more than once. Gumroad emails your license key after checkout; enter it from **Unlock Pro — $10** in the app to turn Pro on for this Mac. Messages Diet checks the license with Gumroad when you activate it and at launch.
 
 ## Good to know
 

@@ -30,6 +30,11 @@ let package = Package(
             name: "MessagesDietCoreTests",
             dependencies: ["MessagesDietCore"],
             path: "Tests/MessagesDietCoreTests"
+        ),
+        .testTarget(
+            name: "MessagesDietAppTests",
+            dependencies: ["MessagesDiet", "MessagesDietCore"],
+            path: "Tests/MessagesDietAppTests"
         )
     ]
 )

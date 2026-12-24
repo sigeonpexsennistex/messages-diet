@@ -11,6 +11,11 @@ struct AlertInfo: Identifiable {
     var retryRemoval: [Attachment]? = nil
 }
 
+struct PaywallRequest: Identifiable {
+    let id = UUID()
+    var reason: String? = nil
+}
+
 struct ScanProgress: Equatable {
     var done: Int
     var total: Int
@@ -39,6 +44,10 @@ final class AppModel: ObservableObject {
     @Published var alert: AlertInfo?
     @Published var lastRemoval: StoredRemoval?
     @Published var removalHistory: [StoredRemoval] = []
+    @Published var license: StoredLicense?
+    @Published var paywall: PaywallRequest?
+    @Published var isCheckingLicense = false
+    @Published var licenseMessage: String?
 
     let dbURL: URL
     let store: MessageStore
@@ -46,8 +55,10 @@ final class AppModel: ObservableObject {
 
     private var didStart = false
     private var duplicateScanToken = UUID()
+    private let licenseStore: LicenseStore
+    private let licenseVerifier: LicenseVerifier
 
-    init() {
+    init(licenseVerifier: LicenseVerifier = LicenseVerifier()) {
         let environment = ProcessInfo.processInfo.environment
         if let override = environment["MESSAGES_DIET_DB_PATH"], !override.isEmpty {
             dbURL = URL(fileURLWithPath: override)
@@ -64,6 +75,9 @@ final class AppModel: ObservableObject {
 
         store = MessageStore(dbURL: dbURL)
         cleaner = Cleaner(dbURL: dbURL, supportDirectory: supportDirectory)
+        self.licenseVerifier = licenseVerifier
+        licenseStore = LicenseStore(directory: supportDirectory)
+        license = licenseStore.load()
     }
 
     // MARK: - Loading
@@ -72,6 +86,7 @@ final class AppModel: ObservableObject {
         guard !didStart else { return }
         didStart = true
         reload()
+        Task { await refreshLicense() }
     }
 
     func reload() {
@@ -118,6 +133,98 @@ final class AppModel: ObservableObject {
             return "macOS has not given Messages Diet access to the Messages database."
         }
         return error.localizedDescription
+    }
+
+    // MARK: - Pro license
+
+    var isPro: Bool { license != nil }
+
+    func showPaywall(reason: String? = nil) {
+        paywall = PaywallRequest(reason: reason)
+    }
+
+    /// True when Pro is active. Otherwise opens the Pro sheet and returns
+    /// false so the caller leaves the library exactly as it was.
+    @discardableResult
+    func requirePro(reason: String? = nil) -> Bool {
+        guard isPro else {
+            showPaywall(reason: reason)
+            return false
+        }
+        return true
+    }
+
+    /// Re-checks the stored key with Gumroad. A network failure keeps the
+    /// stored entitlement; only an explicit rejection removes it.
+    @discardableResult
+    func refreshLicense() async -> Bool {
+        guard let current = license, !isCheckingLicense else { return isPro }
+        isCheckingLicense = true
+        let outcome = await licenseVerifier.verify(licenseKey: current.licenseKey)
+        isCheckingLicense = false
+        switch outcome {
+        case .valid(let verified):
+            let updated = StoredLicense(
+                licenseKey: current.licenseKey,
+                email: verified.email ?? current.email,
+                purchaseID: verified.purchaseID ?? current.purchaseID,
+                productName: verified.productName ?? current.productName,
+                verifiedAt: Date()
+            )
+            try? licenseStore.save(updated)
+            license = updated
+            licenseMessage = nil
+        case .invalid(let message):
+            licenseStore.clear()
+            license = nil
+            licenseMessage = message
+            alert = AlertInfo(title: "Pro license no longer active", message: message)
+        case .unavailable:
+            // Offline, or Gumroad is down: keep the entitlement we have.
+            break
+        }
+        return isPro
+    }
+
+    func activateLicense(_ rawKey: String) async -> Bool {
+        let key = rawKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !key.isEmpty else {
+            licenseMessage = "Enter the license key from your Gumroad receipt."
+            return false
+        }
+        guard !isCheckingLicense else { return false }
+        isCheckingLicense = true
+        licenseMessage = nil
+        let outcome = await licenseVerifier.verify(licenseKey: key)
+        isCheckingLicense = false
+        switch outcome {
+        case .valid(let verified):
+            let record = StoredLicense(
+                licenseKey: key,
+                email: verified.email,
+                purchaseID: verified.purchaseID,
+                productName: verified.productName,
+                verifiedAt: Date()
+            )
+            do {
+                try licenseStore.save(record)
+                license = record
+                licenseMessage = nil
+                return true
+            } catch {
+                licenseMessage = "Gumroad accepted the key, but the license could not be saved: \(error.localizedDescription)"
+                return false
+            }
+        case .invalid(let message), .unavailable(let message):
+            licenseMessage = message
+            return false
+        }
+    }
+
+    func deactivateLicense() {
+        licenseStore.clear()
+        license = nil
+        licenseMessage = nil
     }
 
     // MARK: - Derived values
@@ -174,6 +281,7 @@ final class AppModel: ObservableObject {
     // MARK: - Storage report
 
     func exportReport(_ format: StorageReportFormat) {
+        guard requirePro(reason: "Storage report export is part of Pro.") else { return }
         guard let snapshot, !isWorking else { return }
         let report = format == .csv
             ? StorageReport.csv(from: snapshot)
@@ -242,6 +350,7 @@ final class AppModel: ObservableObject {
     }
 
     func collapseDuplicates() {
+        guard requirePro(reason: "Collapsing duplicate attachments is part of Pro.") else { return }
         guard !isWorking, !isFindingDuplicates, !isScanning, let result = duplicateResult, !result.groups.isEmpty else { return }
         let groups = result.groups
         isWorking = true
@@ -301,6 +410,7 @@ final class AppModel: ObservableObject {
 
     /// Call after the user has confirmed the removal.
     func remove(_ attachments: [Attachment]) {
+        guard requirePro(reason: "Removing attachments is part of Pro.") else { return }
         guard !attachments.isEmpty, !isWorking, !isScanning else { return }
         if messagesIsRunning {
             alert = AlertInfo(
@@ -377,12 +487,14 @@ final class AppModel: ObservableObject {
     // MARK: - Undo
 
     func undoLastRemoval() {
+        guard requirePro(reason: "Undo and the full removal history are part of Pro.") else { return }
         guard let stored = lastRemoval else { return }
         undo(stored)
     }
 
     /// Restores one archived batch. The History view uses this for older batches.
     func undo(_ stored: StoredRemoval) {
+        guard requirePro(reason: "Restoring an earlier removal is part of Pro.") else { return }
         guard !isWorking, !isScanning else { return }
         if messagesIsRunning {
             alert = AlertInfo(

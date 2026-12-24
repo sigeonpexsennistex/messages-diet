@@ -16,6 +16,9 @@ struct MessagesDietApp: App {
         .commands {
             CommandGroup(after: .appInfo) {
                 Divider()
+                Button("Messages Diet Pro…") {
+                    model.showPaywall()
+                }
                 Button("Show Backups and Archive Folder") {
                     model.revealSupportFolder()
                 }

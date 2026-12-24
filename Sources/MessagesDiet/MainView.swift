@@ -42,6 +42,10 @@ struct MainView: View {
             }
         }
         .background(Color(nsColor: .windowBackgroundColor))
+        .sheet(item: $model.paywall) { request in
+            ProSheet(reason: request.reason)
+                .environmentObject(model)
+        }
     }
 
     private var summaryLine: String {
@@ -74,6 +78,23 @@ struct MainView: View {
                 Spacer()
 
                 HStack(spacing: 8) {
+                    if model.isPro {
+                        Button {
+                            model.showPaywall()
+                        } label: {
+                            Label("Pro", systemImage: "checkmark.seal.fill")
+                        }
+                        .help("Messages Diet Pro is active on this Mac — click to see your license")
+                    } else {
+                        Button {
+                            model.showPaywall()
+                        } label: {
+                            Label("Unlock Pro — \(ProProduct.priceLabel)", systemImage: "lock.open")
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .help("Buy a one-time Messages Diet Pro license for \(ProProduct.priceLabel)")
+                    }
+
                     if model.lastRemoval != nil {
                         Button {
                             model.undoLastRemoval()

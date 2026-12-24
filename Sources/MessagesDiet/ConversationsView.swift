@@ -177,34 +177,42 @@ struct ChatDetailView: View {
             HStack(spacing: 8) {
                 Text("Attachments")
                     .font(.headline)
-                if activeFilter.isActive {
+                if model.isPro, activeFilter.isActive {
                     Text("Showing \(visibleAttachments.count) of \(attachments.count)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button(allSelected ? "Clear selection" : (activeFilter.isActive ? "Select matching" : "Select all")) {
-                    if allSelected {
-                        model.selectedAttachmentIDs = []
-                    } else {
-                        model.selectedAttachmentIDs = Set(visibleAttachments.map { $0.id })
+                if model.isPro {
+                    Button(allSelected ? "Clear selection" : (activeFilter.isActive ? "Select matching" : "Select all")) {
+                        if allSelected {
+                            model.selectedAttachmentIDs = []
+                        } else {
+                            model.selectedAttachmentIDs = Set(visibleAttachments.map { $0.id })
+                        }
                     }
-                }
-                .disabled(visibleAttachments.isEmpty || model.isWorking)
+                    .disabled(visibleAttachments.isEmpty || model.isWorking)
 
-                Button(role: .destructive) {
-                    showRemoveConfirmation = true
-                } label: {
-                    Text(selected.isEmpty ? "Remove selected…" : "Remove \(selected.count) selected…")
+                    Button(role: .destructive) {
+                        showRemoveConfirmation = true
+                    } label: {
+                        Text(selected.isEmpty ? "Remove selected…" : "Remove \(selected.count) selected…")
+                    }
+                    .disabled(selected.isEmpty || model.isWorking)
                 }
-                .disabled(selected.isEmpty || model.isWorking)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 6)
 
-            filterBar
-                .padding(.horizontal, 24)
-                .padding(.bottom, 8)
+            if model.isPro {
+                filterBar
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 8)
+            } else {
+                ProUpsellRow(text: "Search, filters, bulk selection and removal are part of Pro.")
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 8)
+            }
 
             if visibleAttachments.isEmpty {
                 EmptyHint(

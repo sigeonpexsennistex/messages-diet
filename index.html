@@ -26,6 +26,7 @@
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#how">How it works</a>
+        <a href="#pro">Pro</a>
         <a href="#safety">Safety</a>
         <a href="#faq">FAQ</a>
         <a href="first-launch.html">First launch</a>
@@ -36,14 +37,14 @@
 
   <main id="top">
     <section class="hero wrap">
-      <div class="eyebrow"><span class="dot"></span> macOS app &nbsp;·&nbsp; version 0.2.0 preview</div>
+      <div class="eyebrow"><span class="dot"></span> macOS app &nbsp;·&nbsp; version 0.3.0</div>
       <h1>Your Messages are 40&nbsp;GB.<br>Keep every word.</h1>
       <p class="lede">Messages Diet shows which conversations hold the space, makes identical attachments share one copy, and removes what you don’t need — without losing a single text.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#download">Download for Mac</a>
         <a class="btn btn-quiet" href="#how">See how it works <span aria-hidden="true">→</span></a>
       </div>
-      <p class="fineprint">Free preview · macOS 14+ · Apple silicon · your messages never leave the Mac</p>
+      <p class="fineprint">Free app · Pro $10 once · macOS 14+ · Apple silicon · your messages never leave the Mac</p>
 
       <figure class="hero-shot">
         <img src="assets/app-main.png" alt="Messages Diet window showing 1.29 GB in Messages attachments, a list of conversations ranked by size, and the attachments in Weekend Crew.">
@@ -87,14 +88,43 @@
       </figure>
     </section>
 
+    <section id="pro" class="wrap section">
+      <p class="kicker">Messages Diet Pro</p>
+      <h2>Pay once. Clean up in bulk.</h2>
+      <p class="lede">The free app shows where the space went. Pro does the cleanup. One payment of $10 — no subscription and no account.</p>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-no">FREE</span>
+          <h3>See where it went</h3>
+          <p>Rank conversations by attachment size, browse every attachment, and scan for exact duplicates with the space each group would reclaim.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">PRO · $10</span>
+          <h3>Remove and undo</h3>
+          <p>Collapse duplicate attachments into shared copies, remove attachments with a saved backup and undo, and select in bulk by type, age or size. Search, filter and clear a whole chat.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">PRO · $10</span>
+          <h3>History and reports</h3>
+          <p>Restore any earlier removal from the full history, browse the archive with Quick Look, and export a storage report as CSV or printable HTML.</p>
+        </article>
+      </div>
+
+      <div class="hero-actions center">
+        <a class="btn btn-primary" href="https://jacobscott5.gumroad.com/l/messages-diet-pro">Buy Pro — $10</a>
+      </div>
+      <p class="fineprint pro-note">Buying opens Gumroad. It emails your license key — enter it in Messages Diet to unlock Pro on this Mac.</p>
+    </section>
+
     <section id="safety" class="wrap section">
       <div class="safety-card">
         <div>
           <p class="kicker">Safety</p>
-          <h2>Your messages are yours.<br>This app never phones home.</h2>
+          <h2>Your messages are yours.<br>They stay on your Mac.</h2>
         </div>
         <ul class="safety-list">
-          <li><strong>Local only.</strong><span>The app makes no network requests and has no accounts or analytics.</span></li>
+          <li><strong>Local only.</strong><span>Your messages never leave the Mac. The only network request is the Pro license check with Gumroad; there are no accounts or analytics.</span></li>
           <li><strong>Backed up first.</strong><span>A consistent copy of chat.db is saved before any removal.</span></li>
           <li><strong>Files archived.</strong><span>Every attachment file is moved to the archive before its database rows are touched.</span></li>
           <li><strong>Undo, for real.</strong><span>The last removal puts back both the files and the exact database rows.</span></li>
@@ -109,7 +139,11 @@
 
       <details>
         <summary>Is it free?</summary>
-        <p>The 0.2.0 preview is free and fully unlocked. For 1.0, the plan is a free base app plus a one-time <strong>$10 Pro unlock</strong> — no subscription and no account. The free app shows where the space went: your heaviest conversations, their attachments and duplicate groups. Pro does the cleanup: collapse duplicates, remove attachments and undo; bulk select by type, age or size; clear a whole chat's attachments; search and filter; restore any earlier batch, not just the last; browse the archive with Quick Look; and export a storage report as CSV or printable HTML. There is no checkout on this page yet.</p>
+        <p>The base app is free, with a one-time <strong>$10 Pro unlock</strong> — no subscription and no account. The free app shows where the space went: your heaviest conversations, their attachments and duplicate groups. Pro does the cleanup: collapse duplicates, remove attachments and undo; bulk select by type, age or size; clear a whole chat's attachments; search and filter; restore any earlier batch, not just the last; browse the archive with Quick Look; and export a storage report as CSV or printable HTML. <a href="#pro">Buy Pro →</a></p>
+      </details>
+      <details>
+        <summary>How do I turn on Pro after I buy it?</summary>
+        <p>Pro is sold through Gumroad. After checkout Gumroad emails your license key: press <strong>Unlock Pro — $10</strong> in Messages Diet, paste the key and press <strong>Activate</strong>. The app checks the key with Gumroad and stores the license on this Mac. Press <strong>Pro</strong> in the toolbar to see the license or remove it. That check is the only network request Messages Diet makes.</p>
       </details>
       <details>
         <summary>Does it delete my messages?</summary>
@@ -125,7 +159,7 @@
       </details>
       <details>
         <summary>Is the download notarised?</summary>
-        <p>The preview is ad-hoc signed and not notarised, so Gatekeeper blocks a browser download. <strong>The free route is Homebrew:</strong> the tap clears Homebrew’s quarantine flag after install, so the app opens with Gatekeeper on and no prompt. With the DMG or ZIP you approve the app once in System Settings → Privacy &amp; Security → Open Anyway. <a href="first-launch.html">Install guide →</a> A notarised build needs a paid Apple Developer account.</p>
+        <p>The app is ad-hoc signed and not notarised, so Gatekeeper blocks a browser download. <strong>The free route is Homebrew:</strong> the tap clears Homebrew’s quarantine flag after install, so the app opens with Gatekeeper on and no prompt. With the DMG or ZIP you approve the app once in System Settings → Privacy &amp; Security → Open Anyway. <a href="first-launch.html">Install guide →</a> A notarised build needs a paid Apple Developer account.</p>
       </details>
       <details>
         <summary>What do I need?</summary>
@@ -141,11 +175,11 @@
       <div class="download-card">
         <img src="assets/icon.png" alt="" width="84" height="84">
         <h2>Download Messages Diet</h2>
-        <p class="muted">Version 0.2.0 preview · macOS 14+ · Apple silicon</p>
+        <p class="muted">Version 0.3.0 · macOS 14+ · Apple silicon</p>
         <p class="first-launch-callout"><strong>Homebrew — one command installs and opens it, with no Gatekeeper prompt:</strong> <span class="code">brew tap sigeonpexsennistex/messages-diet &amp;&amp; brew trust --cask sigeonpexsennistex/messages-diet/messages-diet &amp;&amp; brew install --cask messages-diet</span> · <a href="first-launch.html">Install guide →</a></p>
         <div class="hero-actions center">
-          <a class="btn btn-primary" href="download/MessagesDiet-0.2.0.dmg" download>Download .dmg</a>
-          <a class="btn btn-quiet" href="download/MessagesDiet-0.2.0.zip" download>Get the .zip</a>
+          <a class="btn btn-primary" href="download/MessagesDiet-0.3.0.dmg" download>Download .dmg</a>
+          <a class="btn btn-quiet" href="download/MessagesDiet-0.3.0.zip" download>Get the .zip</a>
         </div>
 
         <ol class="install">
@@ -156,8 +190,8 @@
 
         <details class="checksums">
           <summary>Checksums</summary>
-          <pre>e0ecd508f386c8a248a775e07b4b595470dae5910db8952f5f481530eb2e567e  download/MessagesDiet-0.2.0.dmg
-ab0b689e34a2a8ee5beaafb1379d1fd5c68244891269d53ebdb5574fec64d534  download/MessagesDiet-0.2.0.zip</pre>
+          <pre>4da4ee3b895b1649407196af3d6bc258443147848dec53b2686cf8fc664add09  download/MessagesDiet-0.3.0.dmg
+070c13f61c87f1bdbe23cef759005e4ea5459024bdc3d6186ab7205042d91801  download/MessagesDiet-0.3.0.zip</pre>
         </details>
       </div>
     </section>
@@ -165,7 +199,7 @@ ab0b689e34a2a8ee5beaafb1379d1fd5c68244891269d53ebdb5574fec64d534  download/Messa
 
   <footer class="site-foot">
     <div class="wrap foot-inner">
-      <span>Messages Diet · version 0.2.0 preview · <a href="https://github.com/sigeonpexsennistex/messages-diet">GitHub</a></span>
+      <span>Messages Diet · version 0.3.0 · <a href="https://github.com/sigeonpexsennistex/messages-diet">GitHub</a></span>
       <span>Screenshots use synthetic data. <a href="#top">Back to top</a></span>
     </div>
   </footer>

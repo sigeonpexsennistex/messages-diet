@@ -9,6 +9,14 @@ struct HistoryView: View {
     @State private var previewURL: URL?
 
     var body: some View {
+        if model.isPro {
+            history
+        } else {
+            lockedView
+        }
+    }
+
+    private var history: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -43,6 +51,24 @@ struct HistoryView: View {
             }
         }
         .quickLookPreview($previewURL)
+    }
+
+    private var lockedView: some View {
+        VStack(spacing: 14) {
+            SymbolTile(symbol: "clock.arrow.circlepath", tint: .dietAccent, size: 64)
+            Text("Removal history is part of Pro")
+                .font(.title2.weight(.semibold))
+            Text("See every archived removal, restore any earlier batch, and browse the archive with Quick Look.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 440)
+            Button("See Messages Diet Pro — \(ProProduct.priceLabel) once") {
+                model.showPaywall(reason: "The removal history and archive browser are part of Pro.")
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
