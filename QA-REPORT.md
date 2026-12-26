@@ -4,12 +4,12 @@
 
 Artifacts:
 
-- DMG `4da4ee3b895b1649407196af3d6bc258443147848dec53b2686cf8fc664add09`
-- ZIP `070c13f61c87f1bdbe23cef759005e4ea5459024bdc3d6186ab7205042d91801`
+- DMG `cc04f4033217e68aee41676cc8690978f59ab1cef01ca4a40a7b3af1cf9094b1`
+- ZIP `27ed65524ca91869717edd181406844a091b8cca9ea1ef4b5b8b1e665470a6c8`
 
 **Result.** 0.3.0 gates the Pro tools behind a one-time $10 Gumroad license. The free app still ranks conversations, lists attachments and finds exact duplicates. Collapsing, removing, undo, bulk select, search and filters, the removal History / archive browser and report export need a license.
 
-**Not public yet.** The Gumroad product is still an unpublished draft and no payout method is connected. `Unlock Pro — $10` and the site's `Buy Pro — $10` button open https://jacobscott5.gumroad.com/l/messages-diet-pro, which cannot take payment until the product is published. This 0.3.0 site/release has not been pushed.
+**Not public yet.** The Gumroad product is still an unpublished draft and no payout method is connected. `Unlock Pro — $10` and the site's `Buy Pro — $10` button open https://sigeonpex.gumroad.com/l/messages-diet-pro, which cannot take payment until the product is published. This 0.3.0 site/release has not been pushed.
 
 ## Automated tests — 36/36 pass
 

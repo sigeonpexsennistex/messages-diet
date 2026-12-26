@@ -4,7 +4,7 @@ import Foundation
 /// places the product id, checkout link and license endpoint are written down.
 public enum ProProduct {
     public static let productID = "MI-vHXRKDoH9lta0WigFPQ=="
-    public static let checkoutURL = URL(string: "https://jacobscott5.gumroad.com/l/messages-diet-pro")!
+    public static let checkoutURL = URL(string: "https://sigeonpex.gumroad.com/l/messages-diet-pro")!
     public static let verifyURL = URL(string: "https://api.gumroad.com/v2/licenses/verify")!
     public static let priceLabel = "$10"
 }

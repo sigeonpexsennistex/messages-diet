@@ -48,7 +48,7 @@ Everything stays on your Mac. The app has no accounts and no analytics. The one 
 
 The base app is free. **Pro is a one-time $10 unlock.** No subscription and no account.
 
-[Buy Messages Diet Pro →](https://jacobscott5.gumroad.com/l/messages-diet-pro)
+[Buy Messages Diet Pro →](https://sigeonpex.gumroad.com/l/messages-diet-pro)
 
 | | Free | Pro — $10 once |
 |---|---|---|
