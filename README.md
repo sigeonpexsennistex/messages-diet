@@ -13,7 +13,7 @@ Messages Diet is a small Mac app that looks at the photos, videos, GIFs and file
 If you use [Homebrew](https://brew.sh), this installs Messages Diet in Applications and opens it. No Gatekeeper prompt:
 
 ```sh
-brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsennistex/messages-diet/messages-diet && brew install --cask messages-diet
+brew tap sigeonpexsennistex/messages-diet && brew trust --cask sigeonpexsennistex/messages-diet/messages-diet && brew install --cask messages-diet && open "/Applications/Messages Diet.app"
 ```
 
 ## Install from the DMG
