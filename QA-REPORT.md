@@ -9,7 +9,9 @@ Artifacts:
 
 **Result.** 0.3.0 gates the Pro tools behind a one-time $10 Gumroad license. The free app still ranks conversations, lists attachments and finds exact duplicates. Collapsing, removing, undo, bulk select, search and filters, the removal History / archive browser and report export need a license.
 
-**Not public yet.** The Gumroad product is still an unpublished draft and no payout method is connected. `Unlock Pro — $10` and the site's `Buy Pro — $10` button open https://sigeonpex.gumroad.com/l/messages-diet-pro, which cannot take payment until the product is published. This 0.3.0 site/release has not been pushed.
+**Public.** The Gumroad product is published. `Unlock Pro — $10` and the site's `Buy Pro — $10` button open https://sigeonpex.gumroad.com/l/messages-diet-pro. The 0.3.0 site, the Homebrew tap and the GitHub release v0.3.0 are live.
+
+**Manual QA, 26 Dec 2026.** Run on the 0.3.0 build with demo data in `/tmp/md-qa-demo`, isolated from the real Messages database. Passed: free state locks (filters, removal, History, report export paywall), Pro sheet, Buy Pro opens the Gumroad page, real Gumroad test purchase (ZIP 94104, no charge), real licence activation, conversation and attachment search, Type/Age/Size filters, Remove 1 selected with backup and archive, Undo, History batch with Files / Quick Look / Restore, duplicate find and collapse, CSV and HTML report export, Rescan, Remove License re-lock, invalid key error, and launch re-check on relaunch. Gumroad `uses` stayed 0.
 
 ## Automated tests — 36/36 pass
 
@@ -41,7 +43,7 @@ The gate is at the action, not just the button: `AppModel.remove`, `collapseDupl
 - `QA/shots/08-free-state.png` — free state: `Unlock Pro — $10` in the header; filters, selection and removal hidden.
 - `QA/shots/09-pro-active.png` — Pro state: `Pro` in the header; filter bar, Select all and Remove selected are back.
 
-These were the debug build on the synthetic 1.29 GB demo. The Pro-active screenshot used a temporary QA-only injected licence stub; it was reverted and the full test suite re-run afterward. No real Gumroad purchase was possible to test because the product is not published.
+These were the debug build on the synthetic 1.29 GB demo. The Pro-active screenshot used a temporary QA-only injected licence stub; it was reverted and the full test suite re-run afterward. A real Gumroad test purchase was later completed and activated in the app; that test sale used Gumroad's creator test mode and took no money.
 
 ## Licence verification behaviour
 
@@ -60,6 +62,7 @@ These were the debug build on the synthetic 1.29 GB demo. The Pro-active screens
 
 ## Still missing
 
-- **Payout / publish.** Gumroad is still an unpublished draft; `Unlock Pro — $10` cannot complete a purchase until it is published.
-- The 0.3.0 site and release are staged locally, not pushed.
+- **Real paid sale not run.** The product is published and a Gumroad test purchase passed, but no real card charge has been made.
+- **Signing.** The app is ad-hoc signed, not notarised. Only an Apple Development certificate is on this Mac, so Gatekeeper will warn buyers until a Developer ID is available.
+- **Offline launch and refund revocation** are covered by automated tests only, not by hand.
 - Previously known gaps from the 0.2.0 report still apply: undo partial failures, scan-time assumptions, zero-removal records, Messages-reopen race, installer SIGKILL, Gatekeeper Open Anyway click not exercised, macOS 14/VoiceOver not tested.
