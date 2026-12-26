@@ -29,6 +29,7 @@
         <a href="#pro">Pro</a>
         <a href="#safety">Safety</a>
         <a href="#faq">FAQ</a>
+        <a href="#bugs">Report a bug</a>
         <a href="first-launch.html">First launch</a>
         <a class="nav-download" href="#download">Download</a>
       </nav>
@@ -158,6 +159,10 @@
         <p>Deletions can sync to your other devices, so the confirmation dialog says so before you continue. Quit Messages before removing an attachment — the app will remind you.</p>
       </details>
       <details>
+        <summary>How do I report a bug?</summary>
+        <p>Use the <a href="#bugs">Report a bug form</a>. Enter a short summary and what happened. It opens a GitHub issue with your details filled in. You need a free GitHub account to submit it. Add screenshots on GitHub if you can.</p>
+      </details>
+      <details>
         <summary>Is the download notarised?</summary>
         <p>The app is ad-hoc signed and not notarised, so Gatekeeper blocks a browser download. <strong>The free route is Homebrew:</strong> the tap clears Homebrew’s quarantine flag after install, so the app opens with Gatekeeper on and no prompt. With the DMG or ZIP you approve the app once in System Settings → Privacy &amp; Security → Open Anyway. <a href="first-launch.html">Install guide →</a> A notarised build needs a paid Apple Developer account.</p>
       </details>
@@ -169,6 +174,53 @@
         <summary>Where are the backups?</summary>
         <p>Under <span class="code">~/Library/Application Support/MessagesDiet/</span> in <span class="code">Backups</span>, <span class="code">Archive</span> and <span class="code">Removals</span>. The menu <em>Messages Diet → Show Backups and Archive Folder</em> opens the folder.</p>
       </details>
+    </section>
+
+    <section id="bugs" class="wrap section">
+      <div class="bug-card">
+        <div class="bug-intro">
+          <p class="kicker">Report a bug</p>
+          <h2>Something went wrong?<br>Tell us.</h2>
+          <p class="muted">Fill in this form to report a bug in Messages Diet. Reports go to the Messages Diet GitHub issues page.</p>
+          <ul class="bug-list">
+            <li><strong>Include steps.</strong><span>Tell us what you clicked and what you saw.</span></li>
+            <li><strong>Add screenshots on GitHub.</strong><span>Drag images into the issue after it opens.</span></li>
+            <li><strong>Keep it private.</strong><span>Never add message text, phone numbers or passwords.</span></li>
+          </ul>
+        </div>
+        <form class="bug-form" id="bug-form">
+          <div class="field">
+            <label for="bug-summary">Short summary</label>
+            <input id="bug-summary" name="summary" type="text" required maxlength="120" placeholder="Example: X button is missing on the Pro window">
+          </div>
+          <div class="field">
+            <label for="bug-what">What happened?</label>
+            <textarea id="bug-what" name="what" rows="4" required placeholder="Tell us what you saw and what you expected instead."></textarea>
+          </div>
+          <div class="field">
+            <label for="bug-steps">Steps to reproduce <span class="optional">(optional)</span></label>
+            <textarea id="bug-steps" name="steps" rows="2" placeholder="1. Open Messages Diet&#10;2. Click ..."></textarea>
+          </div>
+          <div class="bug-row">
+            <div class="field">
+              <label for="bug-version">App version</label>
+              <select id="bug-version" name="version">
+                <option>0.3.0 (current)</option>
+                <option>Newer build</option>
+                <option>Older version</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bug-mac">macOS version <span class="optional">(optional)</span></label>
+              <input id="bug-mac" name="mac" type="text" placeholder="Example: macOS 15.2">
+            </div>
+          </div>
+          <p class="bug-note">This opens a public GitHub issue in a new tab. You need a free GitHub account to submit it.</p>
+          <button class="btn btn-primary bug-submit" type="submit">Open bug report on GitHub <span aria-hidden="true">→</span></button>
+          <p class="fineprint bug-alt">Prefer GitHub directly? <a href="https://github.com/sigeonpexsennistex/messages-diet/issues/new">Open a blank issue →</a></p>
+        </form>
+      </div>
     </section>
 
     <section id="download" class="wrap section download">
@@ -201,7 +253,7 @@
   <footer class="site-foot">
     <div class="wrap foot-inner">
       <span>Messages Diet · version 0.3.0 · <a href="https://github.com/sigeonpexsennistex/messages-diet">GitHub</a></span>
-      <span>Screenshots use synthetic data. <a href="#top">Back to top</a></span>
+      <span><a href="#bugs">Report a bug</a> · Screenshots use synthetic data. <a href="#top">Back to top</a></span>
     </div>
   </footer>
   <script>
@@ -216,6 +268,39 @@
         } catch (e) {
           brewButton.textContent = 'Select the line above and copy it';
         }
+      });
+    }
+
+    const bugForm = document.getElementById('bug-form');
+    if (bugForm) {
+      bugForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const summary = document.getElementById('bug-summary').value.trim();
+        const what = document.getElementById('bug-what').value.trim();
+        const steps = document.getElementById('bug-steps').value.trim();
+        const version = document.getElementById('bug-version').value;
+        const mac = document.getElementById('bug-mac').value.trim();
+        const body = [
+          '### What happened',
+          '',
+          what,
+          '',
+          '### Steps to reproduce',
+          '',
+          steps || '_Not provided._',
+          '',
+          '### App and Mac',
+          '',
+          '- Messages Diet: ' + version,
+          '- macOS: ' + (mac || 'Not provided'),
+          '',
+          '---',
+          'Sent from the Report a bug form on the Messages Diet website.'
+        ].join('\n');
+        const url = 'https://github.com/sigeonpexsennistex/messages-diet/issues/new?title='
+          + encodeURIComponent('[Bug] ' + summary)
+          + '&body=' + encodeURIComponent(body);
+        window.open(url, '_blank', 'noopener');
       });
     }
   </script>
